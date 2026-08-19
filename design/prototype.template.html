@@ -1,0 +1,411 @@
+<title>Yardam Map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+%%LEAFLET_CSS%%
+</style>
+<style>
+:root{
+  --bg:#F1F4EF; --ink:#22302A; --muted:#5F6E64; --card:#FFFFFF;
+  --line:#DBE3DC; --accent:#1E7A4F; --accent-ink:#FFFFFF; --chip:#E6EEE8;
+}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131A15; --ink:#E7EDE8; --muted:#92A197; --card:#1B231D;
+    --line:#2B342D; --accent:#4CC38A; --accent-ink:#0E1510; --chip:#243029;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131A15; --ink:#E7EDE8; --muted:#92A197; --card:#1B231D;
+  --line:#2B342D; --accent:#4CC38A; --accent-ink:#0E1510; --chip:#243029;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  margin:0; line-height:1.55;
+}
+.wrap{max-width:1120px; margin:0 auto; padding:40px 24px 72px}
+header.page{margin-bottom:36px; max-width:60ch}
+.eyebrow{
+  font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--accent); font-weight:600; margin:0 0 10px;
+}
+h1{
+  font-family:"Unbounded","Golos Text",sans-serif; font-weight:700;
+  font-size:clamp(26px,4vw,40px); line-height:1.15; margin:0 0 12px; text-wrap:balance;
+}
+.lead{color:var(--muted); margin:0; font-size:16px}
+.layout{display:grid; grid-template-columns:auto 1fr; gap:48px; align-items:start}
+@media (max-width:880px){ .layout{grid-template-columns:1fr; justify-items:center} }
+
+/* ---------- phone frame ---------- */
+.phone{
+  width:384px; border-radius:48px; background:#101210; padding:10px;
+  box-shadow:0 24px 60px rgba(10,25,15,.28), 0 2px 8px rgba(10,25,15,.18);
+  flex:none;
+}
+.screen{
+  position:relative; width:100%; height:772px; border-radius:38px; overflow:hidden;
+  background:#E9E2CE; /* внутри телефона — свой светлый мир приложения */
+  font-family:"Golos Text",system-ui,sans-serif; color:#241F14;
+}
+.notch{
+  position:absolute; top:10px; left:50%; transform:translateX(-50%);
+  width:112px; height:26px; border-radius:14px; background:#101210; z-index:1200;
+}
+.statusbar{
+  position:absolute; top:0; left:0; right:0; height:46px; z-index:1100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:12px 26px 0; font-size:13px; font-weight:600; color:#241F14;
+  pointer-events:none;
+}
+.homebar{
+  position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
+  width:120px; height:5px; border-radius:3px; background:rgba(16,18,16,.6); z-index:1200;
+}
+
+/* ---------- app UI ---------- */
+.appbar{
+  position:absolute; top:52px; left:12px; right:12px; z-index:1000;
+  display:flex; flex-direction:column; gap:8px;
+}
+.searchbox{
+  display:flex; align-items:center; gap:10px; background:#FFFFFF;
+  border-radius:14px; padding:12px 14px; box-shadow:0 4px 16px rgba(60,50,20,.18);
+}
+.searchbox svg{flex:none}
+.searchbox input{
+  border:0; outline:0; flex:1; font:inherit; font-size:15px; background:transparent; color:#241F14; min-width:0;
+}
+.searchbox input::placeholder{color:#9A9077}
+.results{
+  background:#FFFFFF; border-radius:14px; box-shadow:0 8px 24px rgba(60,50,20,.22);
+  max-height:250px; overflow:auto; display:none;
+}
+.results.open{display:block}
+.result{
+  display:flex; gap:10px; align-items:center; padding:11px 14px; cursor:pointer;
+  border-bottom:1px solid #F0EADA;
+}
+.result:last-child{border-bottom:0}
+.result:hover{background:#F7F3E7}
+.result .dot{width:10px; height:10px; border-radius:50%; flex:none}
+.result .rname{font-weight:600; font-size:14px}
+.result .rsub{font-size:12px; color:#8A8068}
+.chips{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none; display:flex; align-items:center; gap:7px;
+  background:#FFFFFF; border:1px solid transparent; border-radius:999px;
+  padding:8px 14px; font-size:13px; font-weight:600; color:#4A4332;
+  box-shadow:0 2px 8px rgba(60,50,20,.14); cursor:pointer; user-select:none;
+}
+.chip .dot{width:9px; height:9px; border-radius:50%}
+.chip.active{background:#1E7A4F; color:#fff; box-shadow:0 4px 12px rgba(30,122,79,.4)}
+.chip.active .dot{background:#fff !important}
+
+#map{position:absolute; inset:0; background:#E2DCC8; z-index:1}
+.leaflet-container{font-family:inherit}
+.city-label{
+  background:transparent; border:0; box-shadow:none;
+  font-size:11px; font-weight:600; color:#5C5442; text-shadow:0 1px 2px rgba(255,255,255,.8);
+  pointer-events:none;
+}
+.city-label.capital{font-size:12.5px; font-weight:700; color:#33301F}
+.region-tip{
+  background:#FFFFFF; border:0; border-radius:10px; box-shadow:0 4px 14px rgba(60,50,20,.25);
+  color:#241F14; font-weight:600; font-size:12.5px; padding:6px 10px;
+}
+.pin{
+  width:30px; height:30px; border-radius:50% 50% 50% 4px; transform:rotate(-45deg);
+  border:2.5px solid #fff; box-shadow:0 3px 8px rgba(40,30,10,.35);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.pin span{transform:rotate(45deg); font-size:14px; line-height:1}
+.pin.selected{outline:3px solid rgba(30,122,79,.45); outline-offset:1px}
+
+/* bottom sheet */
+.sheet{
+  position:absolute; left:8px; right:8px; bottom:0; z-index:1150;
+  background:#FFFFFF; border-radius:22px 22px 0 0; padding:10px 20px 34px;
+  box-shadow:0 -8px 32px rgba(40,30,10,.28);
+  transform:translateY(110%); transition:transform .32s cubic-bezier(.32,.72,.33,1);
+}
+@media (prefers-reduced-motion: reduce){ .sheet{transition:none} }
+.sheet.open{transform:translateY(0)}
+.grip{width:40px; height:4px; border-radius:2px; background:#D8D2C0; margin:2px auto 14px}
+.badge{
+  display:inline-flex; align-items:center; gap:7px; border-radius:999px;
+  padding:4px 12px; font-size:12px; font-weight:700; color:#fff; margin-bottom:8px;
+}
+.sheet h3{margin:0 0 2px; font-size:19px; line-height:1.25}
+.sheet .place-city{color:#8A8068; font-size:13px; margin:0 0 12px}
+.sheet .row{display:flex; gap:10px; font-size:14px; margin:6px 0; align-items:baseline}
+.sheet .row .k{color:#8A8068; flex:none; width:74px; font-size:13px}
+.sheet .desc{font-size:14px; color:#4A4332; margin:10px 0 16px}
+.sheet .actions{display:flex; gap:10px}
+.btn{
+  flex:1; border:0; border-radius:13px; padding:13px 0; font:inherit; font-size:15px;
+  font-weight:600; cursor:pointer;
+}
+.btn.primary{background:#1E7A4F; color:#fff}
+.btn.ghost{background:#EFEBDD; color:#241F14}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid rgba(30,122,79,.5); outline-offset:2px}
+.toast{
+  position:absolute; left:50%; bottom:120px; transform:translateX(-50%) translateY(8px);
+  background:rgba(20,24,18,.92); color:#fff; font-size:13px; font-weight:500;
+  border-radius:10px; padding:9px 16px; z-index:1300; opacity:0; transition:opacity .25s, transform .25s;
+  pointer-events:none; white-space:nowrap;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+/* ---------- annotations ---------- */
+.notes{display:flex; flex-direction:column; gap:20px; max-width:520px}
+.note{
+  background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px;
+}
+.note h2{font-size:15px; margin:0 0 10px; letter-spacing:.02em}
+.note ul{margin:0; padding-left:18px; color:var(--muted); font-size:14px}
+.note li{margin:5px 0}
+.note li b{color:var(--ink); font-weight:600}
+.legend{display:grid; grid-template-columns:1fr 1fr; gap:8px 18px; font-size:14px; color:var(--muted)}
+.legend div{display:flex; align-items:center; gap:9px}
+.legend .dot{width:12px; height:12px; border-radius:50%; flex:none}
+.credit{font-size:12.5px; color:var(--muted); margin-top:4px}
+.credit a{color:var(--accent)}
+</style>
+
+<div class="wrap">
+  <header class="page">
+    <p class="eyebrow">yardam_map · интерактивный прототип</p>
+    <h1>Так карта будет выглядеть в приложении</h1>
+    <p class="lead">Живой макет экрана «Карта» для Flutter-приложения: реальные границы велаятов, поиск мест, фильтры по категориям и карточка места. Всё кликабельно — попробуйте.</p>
+  </header>
+
+  <div class="layout">
+    <div class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="statusbar"><span>9:41</span><span>LTE&nbsp;·&nbsp;85%</span></div>
+
+        <div class="appbar">
+          <div class="searchbox">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9A9077" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+            <input id="q" type="text" placeholder="Поиск: аптека, отель, кафе…" autocomplete="off">
+          </div>
+          <div class="results" id="results"></div>
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="sheet" id="sheet">
+          <div class="grip"></div>
+          <span class="badge" id="s-badge"></span>
+          <h3 id="s-name"></h3>
+          <p class="place-city" id="s-city"></p>
+          <div class="row"><span class="k">Адрес</span><span id="s-addr"></span></div>
+          <div class="row"><span class="k">Телефон</span><span id="s-phone"></span></div>
+          <p class="desc" id="s-desc"></p>
+          <div class="actions">
+            <button class="btn primary" id="s-route">Маршрут</button>
+            <button class="btn ghost" id="s-close">Закрыть</button>
+          </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+        <div class="homebar"></div>
+      </div>
+    </div>
+
+    <aside class="notes">
+      <div class="note">
+        <h2>Что работает в макете</h2>
+        <ul>
+          <li><b>Поиск</b> — начните вводить название, город или категорию;</li>
+          <li><b>Фильтры-чипы</b> — показывают метки выбранной категории;</li>
+          <li><b>Метки</b> — тап открывает карточку места с кнопкой «Маршрут»;</li>
+          <li><b>Велаяты</b> — наведите на регион, границы настоящие;</li>
+          <li>карту можно двигать и масштабировать.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h2>Категории меток</h2>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="note">
+        <h2>Что будет иначе в реальном приложении</h2>
+        <ul>
+          <li>вместо схематичной подложки — <b>тайлы OpenStreetMap</b> (здесь они не грузятся из-за песочницы предпросмотра);</li>
+          <li>метки приходят из <b>API Symfony</b> (`GET /api/map/places`), а не из демо-списка;</li>
+          <li><b>кластеризация</b> меток при отдалении;</li>
+          <li>«Маршрут» открывает внешний навигатор, «Позвонить» — набор номера;</li>
+          <li>экран собирается на <b>flutter_map</b> — виджеты один в один повторяют этот макет.</li>
+        </ul>
+      </div>
+      <p class="credit">Границы велаятов — <a href="https://www.geoboundaries.org">geoBoundaries</a> (CC BY 4.0). Названия и данные мест — демонстрационные.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+%%LEAFLET_JS%%
+</script>
+<script>
+window.TKM_REGIONS = %%REGIONS%%;
+window.TKM_CITIES = %%CITIES%%;
+
+const CATS = {
+  medical:  { name: "Медицина",    color: "#C4453C", icon: "💊" },
+  food:     { name: "Еда",         color: "#C97B2D", icon: "🍽️" },
+  hotel:    { name: "Гостиницы",   color: "#5B6ABF", icon: "🏨" },
+  shop:     { name: "Магазины",    color: "#2E8B8B", icon: "🛍️" },
+  gov:      { name: "Госуслуги",   color: "#8A5A3B", icon: "🏛️" }
+};
+
+const PLACES = [
+  { id:1,  name:"Аптека «Saglyk»",          cat:"medical", city:"Ашхабад",      lat:37.9540, lng:58.3480, addr:"пр. Битарап Туркменистан, 74", phone:"+993 12 45-67-89", desc:"Круглосуточная аптека, есть доставка по городу." },
+  { id:2,  name:"Госпиталь «Ене мяхри»",     cat:"medical", city:"Ашхабад",      lat:37.9705, lng:58.3050, addr:"ул. Гёроглы, 80",              phone:"+993 12 36-92-11", desc:"Многопрофильный медицинский центр." },
+  { id:3,  name:"ТРЦ «Беркарар»",            cat:"shop",    city:"Ашхабад",      lat:37.9385, lng:58.3610, addr:"пр. Атамурата Ниязова, 174",   phone:"+993 12 46-88-00", desc:"Торговый центр: магазины, фуд-корт, кинотеатр." },
+  { id:4,  name:"Отель «Йылдыз»",            cat:"hotel",   city:"Ашхабад",      lat:37.9860, lng:58.3320, addr:"ул. Бекреве, 17",              phone:"+993 12 39-00-00", desc:"Пятизвёздочный отель с панорамным рестораном." },
+  { id:5,  name:"Кафе «Мердем»",             cat:"food",    city:"Ашхабад",      lat:37.9490, lng:58.3900, addr:"ул. Огузхана, 13",             phone:"+993 65 55-14-32", desc:"Национальная кухня: дограма, плов, чорек из тамдыра." },
+  { id:6,  name:"Дом связи (госуслуги)",     cat:"gov",     city:"Ашхабад",      lat:37.9420, lng:58.3830, addr:"пр. Махтумкули, 41",           phone:"+993 12 44-30-30", desc:"Почта, оплата услуг, приём документов." },
+  { id:7,  name:"Гостиница «Джейхун»",       cat:"hotel",   city:"Туркменабат",  lat:39.0830, lng:63.5690, addr:"ул. Пушкина, 12",              phone:"+993 422 6-24-80", desc:"Гостиница в центре города, рядом набережная Амударьи." },
+  { id:8,  name:"Рынок «Гарашсызлык»",       cat:"shop",    city:"Туркменабат",  lat:39.0620, lng:63.5920, addr:"ул. Битарап, 3",               phone:"+993 422 3-11-45", desc:"Центральный рынок: продукты, специи, ткани." },
+  { id:9,  name:"Поликлиника №1",            cat:"medical", city:"Дашогуз",      lat:41.8300, lng:59.9750, addr:"ул. Ал-Хорезми, 28",           phone:"+993 322 5-60-17", desc:"Городская поликлиника, приём по записи." },
+  { id:10, name:"Чайхана «Достлук»",         cat:"food",    city:"Дашогуз",      lat:41.8450, lng:59.9520, addr:"пр. Туркменбаши, 9",           phone:"+993 322 2-40-88", desc:"Чай, самса, шурпа — рядом с автовокзалом." },
+  { id:11, name:"Отель «Мары»",              cat:"hotel",   city:"Мары",         lat:37.6050, lng:61.8230, addr:"ул. Молланепеса, 50",           phone:"+993 522 6-07-70", desc:"Гостиница рядом с историческим музеем." },
+  { id:12, name:"Кафе «Мерв»",               cat:"food",    city:"Байрамали",    lat:37.6200, lng:62.1600, addr:"ул. Древнего Мерва, 2",        phone:"+993 564 4-21-33", desc:"Кафе у дороги к руинам древнего Мерва." },
+  { id:13, name:"ЦУМ Балканабата",           cat:"shop",    city:"Балканабат",   lat:39.5140, lng:54.3600, addr:"кв. 198, дом 7",               phone:"+993 222 7-55-90", desc:"Универмаг: одежда, электроника, товары для дома." },
+  { id:14, name:"Курорт «Аваза»",            cat:"hotel",   city:"Туркменбаши",  lat:40.0450, lng:52.8880, addr:"Национальная турзона «Аваза»", phone:"+993 243 5-70-00", desc:"Отели и набережная на берегу Каспия." },
+  { id:15, name:"Медпункт порта",            cat:"medical", city:"Туркменбаши",  lat:40.0160, lng:52.9750, addr:"Международный морской порт",   phone:"+993 243 2-14-06", desc:"Пункт первой помощи на территории порта." },
+  { id:16, name:"Хякимлик (админуслуги)",    cat:"gov",     city:"Мары",         lat:37.5960, lng:61.8360, addr:"ул. Героглы, 21",              phone:"+993 522 4-02-55", desc:"Приём граждан, справки и регистрация." }
+];
+
+/* ---------- карта ---------- */
+const map = L.map("map", { zoomControl:false, attributionControl:false, maxBoundsViscosity:0.8, zoomSnap:0.25 });
+const regionsLayer = L.geoJSON(window.TKM_REGIONS, {
+  style: f => ({ color:"#A9B58C", weight:1.4, fillColor:"#F3ECD8", fillOpacity:1 }),
+  onEachFeature: (f, layer) => {
+    layer.bindTooltip(f.properties.name_ru, { className:"region-tip", sticky:true, direction:"top" });
+    layer.on("mouseover", () => layer.setStyle({ fillColor:"#EDE4C4" }));
+    layer.on("mouseout",  () => layer.setStyle({ fillColor:"#F3ECD8" }));
+  }
+}).addTo(map);
+map.fitBounds(regionsLayer.getBounds(), { paddingTopLeft:[12,150], paddingBottomRight:[12,40] });
+map.setMaxBounds(regionsLayer.getBounds().pad(0.45));
+
+window.TKM_CITIES.forEach(c => {
+  L.circleMarker([c.lat, c.lng], {
+    radius: c.is_capital ? 5 : 3.5, color:"#FFFFFF", weight:1.5,
+    fillColor: c.is_capital ? "#33301F" : "#6B6350", fillOpacity:1
+  }).addTo(map).bindTooltip(c.name_ru, {
+    permanent: ["ashgabat","turkmenabat","dashoguz","mary","balkanabat"].includes(c.id),
+    direction: c.id === "turkmenabat" ? "left" : "right",
+    offset: c.id === "turkmenabat" ? [-7,0] : [7,0],
+    className: "city-label" + (c.is_capital ? " capital" : "")
+  });
+});
+
+/* ---------- метки ---------- */
+let activeCat = null, markers = {}, selectedPin = null;
+function pinIcon(cat, selected){
+  return L.divIcon({
+    className:"", iconSize:[30,30], iconAnchor:[15,28],
+    html:`<div class="pin${selected ? " selected" : ""}" style="background:${CATS[cat].color}"><span>${CATS[cat].icon}</span></div>`
+  });
+}
+function renderMarkers(){
+  Object.values(markers).forEach(m => map.removeLayer(m)); markers = {};
+  PLACES.filter(p => !activeCat || p.cat === activeCat).forEach(p => {
+    const m = L.marker([p.lat, p.lng], { icon: pinIcon(p.cat, selectedPin === p.id) }).addTo(map);
+    m.on("click", () => openSheet(p));
+    markers[p.id] = m;
+  });
+}
+
+/* ---------- чипы ---------- */
+const chipsEl = document.getElementById("chips");
+function renderChips(){
+  chipsEl.innerHTML = "";
+  const all = document.createElement("button");
+  all.className = "chip" + (activeCat === null ? " active" : "");
+  all.textContent = "Все";
+  all.onclick = () => { activeCat = null; renderChips(); renderMarkers(); };
+  chipsEl.appendChild(all);
+  Object.entries(CATS).forEach(([key, c]) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (activeCat === key ? " active" : "");
+    b.innerHTML = `<span class="dot" style="background:${c.color}"></span>${c.name}`;
+    b.onclick = () => { activeCat = activeCat === key ? null : key; renderChips(); renderMarkers(); };
+    chipsEl.appendChild(b);
+  });
+}
+
+/* ---------- поиск ---------- */
+const q = document.getElementById("q"), resultsEl = document.getElementById("results");
+q.addEventListener("input", () => {
+  const t = q.value.trim().toLowerCase();
+  if (t.length < 2){ resultsEl.classList.remove("open"); return; }
+  const found = PLACES.filter(p =>
+    p.name.toLowerCase().includes(t) || p.city.toLowerCase().includes(t) ||
+    CATS[p.cat].name.toLowerCase().includes(t)
+  ).slice(0, 6);
+  resultsEl.innerHTML = found.length ? "" : `<div class="result"><span class="rsub">Ничего не найдено</span></div>`;
+  found.forEach(p => {
+    const d = document.createElement("div");
+    d.className = "result";
+    d.innerHTML = `<span class="dot" style="background:${CATS[p.cat].color}"></span>
+      <span><div class="rname">${p.name}</div><div class="rsub">${p.city} · ${CATS[p.cat].name}</div></span>`;
+    d.onclick = () => {
+      resultsEl.classList.remove("open"); q.value = p.name;
+      activeCat = null; renderChips(); renderMarkers();
+      map.flyTo([p.lat, p.lng], 11, { duration: 1.1 });
+      setTimeout(() => openSheet(p), 900);
+    };
+    resultsEl.appendChild(d);
+  });
+  resultsEl.classList.add("open");
+});
+document.addEventListener("click", e => {
+  if (!e.target.closest(".searchbox") && !e.target.closest(".results")) resultsEl.classList.remove("open");
+});
+
+/* ---------- карточка места ---------- */
+const sheet = document.getElementById("sheet");
+function openSheet(p){
+  selectedPin = p.id; renderMarkers();
+  const c = CATS[p.cat];
+  document.getElementById("s-badge").textContent = c.icon + " " + c.name;
+  document.getElementById("s-badge").style.background = c.color;
+  document.getElementById("s-name").textContent = p.name;
+  document.getElementById("s-city").textContent = p.city;
+  document.getElementById("s-addr").textContent = p.addr;
+  document.getElementById("s-phone").textContent = p.phone;
+  document.getElementById("s-desc").textContent = p.desc;
+  sheet.classList.add("open");
+}
+document.getElementById("s-close").onclick = () => {
+  sheet.classList.remove("open"); selectedPin = null; renderMarkers();
+};
+document.getElementById("s-route").onclick = () => toast("В приложении откроется навигатор с маршрутом");
+map.on("click", () => { sheet.classList.remove("open"); selectedPin = null; renderMarkers(); });
+
+let toastTimer;
+function toast(text){
+  const t = document.getElementById("toast");
+  t.textContent = text; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+/* ---------- легенда на странице ---------- */
+const legend = document.getElementById("legend");
+Object.values(CATS).forEach(c => {
+  const d = document.createElement("div");
+  d.innerHTML = `<span class="dot" style="background:${c.color}"></span>${c.name}`;
+  legend.appendChild(d);
+});
+
+renderChips(); renderMarkers();
+</script>
