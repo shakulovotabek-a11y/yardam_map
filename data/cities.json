@@ -1,0 +1,128 @@
+[
+  {
+    "id": "ashgabat",
+    "name_ru": "Ашхабад",
+    "name_tk": "Aşgabat",
+    "lat": 37.9601,
+    "lng": 58.3261,
+    "is_capital": true,
+    "region_id": "ahal"
+  },
+  {
+    "id": "arkadag",
+    "name_ru": "Аркадаг",
+    "name_tk": "Arkadag",
+    "lat": 37.988,
+    "lng": 58.0553,
+    "is_capital": false,
+    "region_id": "ahal"
+  },
+  {
+    "id": "turkmenabat",
+    "name_ru": "Туркменабат",
+    "name_tk": "Türkmenabat",
+    "lat": 39.0733,
+    "lng": 63.5786,
+    "is_capital": false,
+    "region_id": "lebap"
+  },
+  {
+    "id": "dashoguz",
+    "name_ru": "Дашогуз",
+    "name_tk": "Daşoguz",
+    "lat": 41.8363,
+    "lng": 59.9666,
+    "is_capital": false,
+    "region_id": "dashoguz"
+  },
+  {
+    "id": "mary",
+    "name_ru": "Мары",
+    "name_tk": "Mary",
+    "lat": 37.6,
+    "lng": 61.83,
+    "is_capital": false,
+    "region_id": "mary"
+  },
+  {
+    "id": "balkanabat",
+    "name_ru": "Балканабат",
+    "name_tk": "Balkanabat",
+    "lat": 39.5108,
+    "lng": 54.3671,
+    "is_capital": false,
+    "region_id": "balkan"
+  },
+  {
+    "id": "turkmenbashi",
+    "name_ru": "Туркменбаши",
+    "name_tk": "Türkmenbaşy",
+    "lat": 40.0231,
+    "lng": 52.9697,
+    "is_capital": false,
+    "region_id": "balkan"
+  },
+  {
+    "id": "bayramaly",
+    "name_ru": "Байрамали",
+    "name_tk": "Baýramaly",
+    "lat": 37.6187,
+    "lng": 62.167,
+    "is_capital": false,
+    "region_id": "mary"
+  },
+  {
+    "id": "tejen",
+    "name_ru": "Теджен",
+    "name_tk": "Tejen",
+    "lat": 37.383,
+    "lng": 60.5122,
+    "is_capital": false,
+    "region_id": "ahal"
+  },
+  {
+    "id": "anew",
+    "name_ru": "Аннау",
+    "name_tk": "Änew",
+    "lat": 37.8875,
+    "lng": 58.516,
+    "is_capital": false,
+    "region_id": "ahal"
+  },
+  {
+    "id": "kerki",
+    "name_ru": "Керки",
+    "name_tk": "Kerki",
+    "lat": 37.831,
+    "lng": 65.204,
+    "is_capital": false,
+    "region_id": "lebap"
+  },
+  {
+    "id": "gokdepe",
+    "name_ru": "Гёкдепе",
+    "name_tk": "Gökdepe",
+    "lat": 38.15,
+    "lng": 57.97,
+    "is_capital": false,
+    "region_id": "ahal"
+  },
+  {
+    "id": "koneurgench",
+    "name_ru": "Кёнеургенч",
+    "name_tk": "Köneürgenç",
+    "lat": 42.325,
+    "lng": 59.155,
+    "is_capital": false,
+    "region_id": "dashoguz"
+  },
+  {
+    "id": "serdar",
+    "name_ru": "Сердар",
+    "name_tk": "Serdar",
+    "lat": 38.9764,
+    "lng": 56.2757,
+    "is_capital": false,
+    "region_id": "balkan"
+  }
+]
