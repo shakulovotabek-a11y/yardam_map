@@ -82,13 +82,13 @@ h1{font-family:"Unbounded","Golos Text",sans-serif; font-weight:700; font-size:c
 .story{flex:none; width:58px; display:flex; flex-direction:column; align-items:center; background:none; border:0; padding:0; cursor:pointer; font:inherit; color:#111827}
 .ring{
   display:block; position:relative; width:54px; height:54px; border-radius:50%; padding:2.5px;
-  background:conic-gradient(from 150deg,#FF9A2E,#F2711C,#FF9A2E);
+  background:conic-gradient(from 150deg,#FFA83A,#FD8502,#FFA83A);
 }
 .story.seen .ring{background:#DDE3EA}
 .ring i{position:absolute; inset:2.5px; border-radius:50%; border:2px solid #fff; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:23px; font-style:normal; background:#EEF2F6}
 .plus{
   position:absolute; right:-2px; bottom:-2px; width:19px; height:19px; border-radius:50%;
-  background:#F2711C; border:2px solid #fff; color:#fff; font-size:13px; font-weight:700;
+  background:#FD8502; border:2px solid #fff; color:#fff; font-size:13px; font-weight:700;
   display:flex; align-items:center; justify-content:center; line-height:1;
 }
 .story b{display:block; margin-top:6px; font-size:10px; font-weight:500; line-height:1.25; text-align:center}
@@ -101,8 +101,8 @@ h1{font-family:"Unbounded","Golos Text",sans-serif; font-weight:700; font-size:c
   box-shadow:0 6px 18px rgba(17,38,74,.18); transition:transform .15s;
 }
 .tile:active{transform:scale(.98)}
-.tile.dark{background:linear-gradient(135deg,#123A70,#0E2A55)}
-.tile.blue{background:linear-gradient(135deg,#2C86F5,#1A6FE0)}
+.tile.dark{background:linear-gradient(135deg,#00337F,#002568)}
+.tile.blue{background:linear-gradient(135deg,#3B8BFF,#075FEA)}
 .tile span{min-width:0}
 .tile .glyph{flex:none; width:36px; height:36px; border-radius:11px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center}
 .tile .ttl{display:block; font-size:14.5px; font-weight:700; line-height:1.15}
@@ -114,9 +114,9 @@ h1{font-family:"Unbounded","Golos Text",sans-serif; font-weight:700; font-size:c
 .qa .box{
   height:54px; border-radius:14px; background:#fff; border:1px solid #EEF1F5;
   box-shadow:0 3px 12px rgba(17,38,74,.08); display:flex; align-items:center; justify-content:center;
-  color:#F2711C; transition:transform .15s, box-shadow .15s;
+  color:#FD8502; transition:transform .15s, box-shadow .15s;
 }
-.qa.on .box{background:#FFF3E9; border-color:#F9C99B; box-shadow:0 4px 14px rgba(242,113,28,.24)}
+.qa.on .box{background:#FFF4E8; border-color:#FBCB94; box-shadow:0 4px 14px rgba(253,133,2,.24)}
 .qa:active .box{transform:scale(.95)}
 .qa b{display:block; margin-top:6px; font-size:10px; font-weight:500; line-height:1.2}
 
@@ -138,7 +138,7 @@ h1{font-family:"Unbounded","Golos Text",sans-serif; font-weight:700; font-size:c
   flex:1; border:0; border-radius:10px; background:transparent; cursor:pointer;
   font:inherit; font-size:11.5px; font-weight:600; color:#6B7280; padding:8px 2px; white-space:nowrap;
 }
-.tab.active{background:#fff; color:#1A6FE0; box-shadow:0 2px 8px rgba(17,38,74,.12)}
+.tab.active{background:#fff; color:#075FEA; box-shadow:0 2px 8px rgba(17,38,74,.12)}
 
 /* cards */
 .cards{display:flex; gap:10px; overflow-x:auto; padding:12px 16px 4px; scrollbar-width:none}
@@ -150,7 +150,7 @@ h1{font-family:"Unbounded","Golos Text",sans-serif; font-weight:700; font-size:c
 .card .ph{position:relative; height:96px}
 .card .ph svg{position:absolute; inset:0; width:100%; height:100%}
 .price{
-  position:absolute; left:7px; top:7px; background:#1A6FE0; color:#fff;
+  position:absolute; left:7px; top:7px; background:#075FEA; color:#fff;
   font-size:10.5px; font-weight:700; border-radius:7px; padding:3px 7px;
 }
 .fav{
@@ -174,10 +174,10 @@ h1{font-family:"Unbounded","Golos Text",sans-serif; font-weight:700; font-size:c
   position:relative; border:0; background:none; cursor:pointer; color:#9AA3AF;
   display:flex; align-items:center; justify-content:center; height:100%;
 }
-.nav button.active{color:#1A6FE0}
+.nav button.active{color:#075FEA}
 .nav button.active::before{
   content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
-  width:48px; height:3px; border-radius:0 0 3px 3px; background:#1A6FE0;
+  width:48px; height:3px; border-radius:0 0 3px 3px; background:#075FEA;
 }
 
 /* toast */
@@ -188,7 +188,7 @@ h1{font-family:"Unbounded","Golos Text",sans-serif; font-weight:700; font-size:c
 }
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion: reduce){ .toast,.tile,.qa .box{transition:none} }
-button:focus-visible,input:focus-visible{outline:3px solid rgba(26,111,224,.5); outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:3px solid rgba(7,95,234,.5); outline-offset:2px}
 
 /* ---------- annotations ---------- */
 .notes{display:flex; flex-direction:column; gap:20px; max-width:520px}
