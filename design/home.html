@@ -63,111 +63,112 @@ h1{font-family:"Unbounded","Golos Text",sans-serif; font-weight:700; font-size:c
 .sec + .sec{margin-top:18px}
 
 /* search */
-.searchrow{display:flex; align-items:center; gap:10px; padding:8px 16px 4px}
+.searchrow{display:flex; align-items:center; gap:8px; padding:6px 16px 2px}
 .searchbox{
   flex:1; display:flex; align-items:center; gap:10px; min-width:0;
-  background:#EDF0F4; border-radius:16px; padding:13px 16px;
+  background:#EDF0F4; border-radius:14px; padding:9px 14px;
 }
-.searchbox input{border:0; outline:0; background:transparent; font:inherit; font-size:15px; color:#111827; flex:1; min-width:0}
+.searchbox input{border:0; outline:0; background:transparent; font:inherit; font-size:14px; color:#111827; flex:1; min-width:0}
 .searchbox input::placeholder{color:#9AA3AF}
 .iconbtn{
-  flex:none; width:38px; height:38px; border:0; border-radius:50%; background:transparent;
+  flex:none; width:34px; height:34px; border:0; border-radius:50%; background:transparent;
   display:flex; align-items:center; justify-content:center; cursor:pointer; color:#4B5563;
 }
 .iconbtn:hover{background:#EDF0F4}
 
 /* stories */
-.stories{display:flex; gap:14px; overflow-x:auto; padding:14px 16px 2px; scrollbar-width:none}
+.stories{display:flex; align-items:flex-start; gap:10px; overflow-x:auto; padding:12px 16px 2px; scrollbar-width:none}
 .stories::-webkit-scrollbar{display:none}
-.story{flex:none; width:74px; background:none; border:0; padding:0; cursor:pointer; font:inherit; color:#111827}
+.story{flex:none; width:58px; display:flex; flex-direction:column; align-items:center; background:none; border:0; padding:0; cursor:pointer; font:inherit; color:#111827}
 .ring{
-  position:relative; width:74px; height:74px; border-radius:50%; padding:3px;
+  display:block; position:relative; width:54px; height:54px; border-radius:50%; padding:2.5px;
   background:conic-gradient(from 150deg,#FF9A2E,#F2711C,#FF9A2E);
 }
 .story.seen .ring{background:#DDE3EA}
-.ring i{position:absolute; inset:3px; border-radius:50%; border:2.5px solid #fff; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:30px; font-style:normal}
+.ring i{position:absolute; inset:2.5px; border-radius:50%; border:2px solid #fff; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:23px; font-style:normal; background:#EEF2F6}
 .plus{
-  position:absolute; right:-1px; bottom:-1px; width:24px; height:24px; border-radius:50%;
-  background:#F2711C; border:2.5px solid #fff; color:#fff; font-size:15px; font-weight:700;
+  position:absolute; right:-2px; bottom:-2px; width:19px; height:19px; border-radius:50%;
+  background:#F2711C; border:2px solid #fff; color:#fff; font-size:13px; font-weight:700;
   display:flex; align-items:center; justify-content:center; line-height:1;
 }
-.story b{display:block; margin-top:7px; font-size:11.5px; font-weight:500; line-height:1.25; text-align:center}
+.story b{display:block; margin-top:6px; font-size:10px; font-weight:500; line-height:1.25; text-align:center}
 
 /* hero tiles */
-.duo{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
+.duo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
 .tile{
-  border:0; cursor:pointer; text-align:left; font:inherit; color:#fff;
-  border-radius:20px; padding:16px; display:flex; align-items:center; gap:12px;
+  border:0; cursor:pointer; text-align:left; font:inherit; color:#fff; min-width:0;
+  border-radius:16px; padding:12px; display:flex; align-items:center; gap:10px;
   box-shadow:0 6px 18px rgba(17,38,74,.18); transition:transform .15s;
 }
 .tile:active{transform:scale(.98)}
 .tile.dark{background:linear-gradient(135deg,#123A70,#0E2A55)}
 .tile.blue{background:linear-gradient(135deg,#2C86F5,#1A6FE0)}
-.tile .glyph{flex:none; width:44px; height:44px; border-radius:13px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center}
-.tile .ttl{font-size:17px; font-weight:700; line-height:1.15}
-.tile .sub{font-size:11.5px; opacity:.78; line-height:1.2; margin-top:2px}
+.tile span{min-width:0}
+.tile .glyph{flex:none; width:36px; height:36px; border-radius:11px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center}
+.tile .ttl{display:block; font-size:14.5px; font-weight:700; line-height:1.15}
+.tile .sub{display:block; font-size:9.5px; opacity:.78; line-height:1.2; margin-top:2px}
 
 /* quick actions */
-.quick{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:16px}
-.qa{background:none; border:0; padding:0; cursor:pointer; font:inherit; color:#111827; text-align:center}
+.quick{display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin-top:14px}
+.qa{background:none; border:0; padding:0; cursor:pointer; font:inherit; color:#111827; text-align:center; min-width:0}
 .qa .box{
-  height:62px; border-radius:16px; background:#fff; border:1px solid #EEF1F5;
+  height:54px; border-radius:14px; background:#fff; border:1px solid #EEF1F5;
   box-shadow:0 3px 12px rgba(17,38,74,.08); display:flex; align-items:center; justify-content:center;
   color:#F2711C; transition:transform .15s, box-shadow .15s;
 }
 .qa.on .box{background:#FFF3E9; border-color:#F9C99B; box-shadow:0 4px 14px rgba(242,113,28,.24)}
 .qa:active .box{transform:scale(.95)}
-.qa b{display:block; margin-top:6px; font-size:11px; font-weight:500; line-height:1.2}
+.qa b{display:block; margin-top:6px; font-size:10px; font-weight:500; line-height:1.2}
 
 /* banner */
 .banner{
-  position:relative; width:100%; height:132px; margin-top:18px; border-radius:18px; overflow:hidden;
+  position:relative; width:100%; height:96px; margin-top:16px; border-radius:16px; overflow:hidden;
   border:0; padding:0; cursor:pointer; display:block;
 }
 .banner svg{position:absolute; inset:0; width:100%; height:100%}
 .banner span{
   position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-  font-family:"Unbounded","Golos Text",sans-serif; font-weight:700; font-size:26px; color:#fff;
+  font-family:"Unbounded","Golos Text",sans-serif; font-weight:700; font-size:21px; color:#fff;
   text-shadow:0 2px 12px rgba(10,30,60,.45);
 }
 
 /* tabs */
-.tabs{display:flex; gap:4px; background:#EDF0F4; border-radius:14px; padding:4px; margin-top:18px}
+.tabs{display:flex; gap:3px; background:#EDF0F4; border-radius:13px; padding:3px; margin-top:16px}
 .tab{
-  flex:1; border:0; border-radius:11px; background:transparent; cursor:pointer;
-  font:inherit; font-size:13px; font-weight:600; color:#6B7280; padding:9px 4px; white-space:nowrap;
+  flex:1; border:0; border-radius:10px; background:transparent; cursor:pointer;
+  font:inherit; font-size:11.5px; font-weight:600; color:#6B7280; padding:8px 2px; white-space:nowrap;
 }
 .tab.active{background:#fff; color:#1A6FE0; box-shadow:0 2px 8px rgba(17,38,74,.12)}
 
 /* cards */
-.cards{display:flex; gap:12px; overflow-x:auto; padding:14px 16px 4px; scrollbar-width:none}
+.cards{display:flex; gap:10px; overflow-x:auto; padding:12px 16px 4px; scrollbar-width:none}
 .cards::-webkit-scrollbar{display:none}
 .card{
-  flex:none; width:196px; background:#fff; border:1px solid #EEF1F5; border-radius:16px;
+  flex:none; width:152px; background:#fff; border:1px solid #EEF1F5; border-radius:14px;
   overflow:hidden; box-shadow:0 4px 14px rgba(17,38,74,.09); cursor:pointer;
 }
-.card .ph{position:relative; height:128px}
+.card .ph{position:relative; height:96px}
 .card .ph svg{position:absolute; inset:0; width:100%; height:100%}
 .price{
-  position:absolute; left:8px; top:8px; background:#1A6FE0; color:#fff;
-  font-size:12px; font-weight:700; border-radius:8px; padding:4px 9px;
+  position:absolute; left:7px; top:7px; background:#1A6FE0; color:#fff;
+  font-size:10.5px; font-weight:700; border-radius:7px; padding:3px 7px;
 }
 .fav{
-  position:absolute; right:8px; top:8px; width:30px; height:30px; border-radius:50%;
+  position:absolute; right:7px; top:7px; width:26px; height:26px; border-radius:50%;
   background:rgba(255,255,255,.92); border:0; cursor:pointer; color:#4B5563;
   display:flex; align-items:center; justify-content:center;
 }
 .fav.on{color:#E0344B}
 .fav.on svg{fill:currentColor}
-.card .body{padding:10px 12px 12px}
-.card .name{font-size:14px; font-weight:600; line-height:1.25; height:35px; overflow:hidden}
-.card .geo{display:flex; align-items:center; gap:4px; margin-top:6px; font-size:12px; color:#8B94A3}
+.card .body{padding:8px 10px 10px}
+.card .name{font-size:12.5px; font-weight:600; line-height:1.25; height:31px; overflow:hidden}
+.card .geo{display:flex; align-items:center; gap:4px; margin-top:5px; font-size:10.5px; color:#8B94A3}
 .tagline{margin:0 16px; font-size:12.5px; color:#8B94A3}
 
 /* bottom nav */
 .nav{
-  flex:none; height:66px; background:#fff; border-top:1px solid #EEF1F5;
-  display:grid; grid-template-columns:repeat(5,1fr); align-items:center; padding-bottom:10px;
+  flex:none; height:58px; background:#fff; border-top:1px solid #EEF1F5;
+  display:grid; grid-template-columns:repeat(5,1fr); align-items:center; padding-bottom:8px;
 }
 .nav button{
   position:relative; border:0; background:none; cursor:pointer; color:#9AA3AF;
@@ -176,7 +177,7 @@ h1{font-family:"Unbounded","Golos Text",sans-serif; font-weight:700; font-size:c
 .nav button.active{color:#1A6FE0}
 .nav button.active::before{
   content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
-  width:56px; height:3px; border-radius:0 0 3px 3px; background:#1A6FE0;
+  width:48px; height:3px; border-radius:0 0 3px 3px; background:#1A6FE0;
 }
 
 /* toast */
@@ -234,13 +235,13 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(26,111,224,.5); 
               <div class="duo">
                 <button class="tile dark" data-go="Obyavlenie">
                   <span class="glyph">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M11.6 3H20v8.4l-8.9 8.9a1.6 1.6 0 0 1-2.3 0l-6.1-6.1a1.6 1.6 0 0 1 0-2.3z"/><circle cx="16.2" cy="7.8" r="1.5" fill="#fff" stroke="none"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"><path d="M11.6 3H20v8.4l-8.9 8.9a1.6 1.6 0 0 1-2.3 0l-6.1-6.1a1.6 1.6 0 0 1 0-2.3z"/><circle cx="16.2" cy="7.8" r="1.5" fill="#fff" stroke="none"/></svg>
                   </span>
                   <span><span class="ttl">Obyavlenie</span><span class="sub">yaqin atrofda</span></span>
                 </button>
                 <button class="tile blue" data-go="Ovqat">
                   <span class="glyph">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M6 3v7a2.4 2.4 0 0 0 4.8 0V3M8.4 12v9"/><path d="M17.4 3c-1.7 1-2.6 2.8-2.6 5.2 0 1.6.8 2.6 2.6 2.8V21"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M6 3v7a2.4 2.4 0 0 0 4.8 0V3M8.4 12v9"/><path d="M17.4 3c-1.7 1-2.6 2.8-2.6 5.2 0 1.6.8 2.6 2.6 2.8V21"/></svg>
                   </span>
                   <span><span class="ttl">Ovqat</span><span class="sub">kafe va restoranlar</span></span>
                 </button>
@@ -249,33 +250,33 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(26,111,224,.5); 
               <div class="quick" id="quick"></div>
 
               <button class="banner" data-go="Qiziqarli joylar">
-                <svg viewBox="0 0 340 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <svg viewBox="0 0 340 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                   <defs>
                     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#57A8DE"/><stop offset="1" stop-color="#BFD9E8"/>
+                      <stop offset="0" stop-color="#4E9FD8"/><stop offset="1" stop-color="#C3DCEA"/>
                     </linearGradient>
                     <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#D9C79F"/><stop offset="1" stop-color="#C0A87C"/>
+                      <stop offset="0" stop-color="#D9C79F"/><stop offset="1" stop-color="#BFA679"/>
                     </linearGradient>
                   </defs>
-                  <rect width="340" height="132" fill="url(#sky)"/>
-                  <ellipse cx="70" cy="30" rx="34" ry="10" fill="#fff" opacity=".35"/>
-                  <ellipse cx="250" cy="22" rx="42" ry="11" fill="#fff" opacity=".28"/>
-                  <rect y="96" width="340" height="36" fill="url(#sand)"/>
+                  <rect width="340" height="96" fill="url(#sky)"/>
+                  <ellipse cx="62" cy="20" rx="30" ry="7" fill="#fff" opacity=".35"/>
+                  <ellipse cx="252" cy="14" rx="38" ry="8" fill="#fff" opacity=".28"/>
+                  <rect y="72" width="340" height="24" fill="url(#sand)"/>
                   <g fill="#B79A6A">
-                    <rect x="34" y="46" width="14" height="52" rx="4"/>
-                    <path d="M41 34c4 4 6 8 6 12H35c0-4 2-8 6-12z"/>
-                    <rect x="286" y="52" width="12" height="46" rx="4"/>
-                    <path d="M292 42c3.4 3.4 5 6.8 5 10h-10c0-3.2 1.6-6.6 5-10z"/>
+                    <rect x="52" y="36" width="11" height="36" rx="3"/>
+                    <path d="M57.5 27c3.2 3.2 4.6 6 4.6 9H52.9c0-3 1.4-5.8 4.6-9z"/>
+                    <rect x="278" y="42" width="10" height="30" rx="3"/>
+                    <path d="M283 34c2.8 2.8 4 5.2 4 8h-8c0-2.8 1.2-5.2 4-8z"/>
                   </g>
                   <g>
-                    <rect x="120" y="66" width="104" height="32" fill="#C9B287"/>
-                    <path d="M120 66h104l-10-10h-84z" fill="#D8C49C"/>
-                    <path d="M172 20c14 8 22 20 22 30 0 12-10 20-22 20s-22-8-22-20c0-10 8-22 22-30z" fill="#2FA3B8"/>
-                    <path d="M172 14c1.6 3 1.6 5 0 7-1.6-2-1.6-4 0-7z" fill="#2FA3B8"/>
-                    <rect x="163" y="76" width="18" height="22" rx="9" fill="#8E7A55"/>
+                    <rect x="132" y="52" width="80" height="20" fill="#C9B287"/>
+                    <path d="M132 52h80l-8-7h-64z" fill="#D8C49C"/>
+                    <path d="M172 14c11 6.4 17 15.4 17 22.6 0 9-7.6 15-17 15s-17-6-17-15c0-7.2 6-16.2 17-22.6z" fill="#2FA3B8"/>
+                    <path d="M172 9.6c1.3 2.4 1.3 4 0 5.6-1.3-1.6-1.3-3.2 0-5.6z" fill="#2FA3B8"/>
+                    <rect x="165" y="59" width="14" height="13" rx="7" fill="#8E7A55"/>
                   </g>
-                  <rect width="340" height="132" fill="#0B2540" opacity=".18"/>
+                  <rect width="340" height="96" fill="#0B2540" opacity=".2"/>
                 </svg>
                 <span>Qiziqarli joylar</span>
               </button>
@@ -400,7 +401,7 @@ function renderQuick(){
   QUICK.forEach(q => {
     const b = document.createElement("button");
     b.className = "qa" + (activeCat === q.id ? " on" : "");
-    b.innerHTML = `<span class="box"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[q.id]}</svg></span><b>${q.label}</b>`;
+    b.innerHTML = `<span class="box"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[q.id]}</svg></span><b>${q.label}</b>`;
     b.onclick = () => {
       activeCat = activeCat === q.id ? null : q.id;
       renderQuick(); renderCards();
@@ -447,16 +448,16 @@ function renderCards(){
     c.className = "card";
     c.innerHTML = `
       <div class="ph">
-        <svg viewBox="0 0 196 128" preserveAspectRatio="none" aria-hidden="true">
+        <svg viewBox="0 0 152 96" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id="g${it.id}" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="${it.tone[0]}"/><stop offset="1" stop-color="${it.tone[1]}"/>
           </linearGradient></defs>
-          <rect width="196" height="128" fill="url(#g${it.id})"/>
-          <text x="98" y="82" text-anchor="middle" font-size="46" opacity=".7">${it.emoji}</text>
+          <rect width="152" height="96" fill="url(#g${it.id})"/>
+          <text x="76" y="63" text-anchor="middle" font-size="34" opacity=".72">${it.emoji}</text>
         </svg>
         <span class="price">${it.price}</span>
         <button class="fav${fav.has(it.id) ? " on" : ""}" aria-label="Sevimlilar">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.4 4.4 13a4.7 4.7 0 0 1 6.6-6.7l1 1 1-1A4.7 4.7 0 0 1 19.6 13z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 20.4 4.4 13a4.7 4.7 0 0 1 6.6-6.7l1 1 1-1A4.7 4.7 0 0 1 19.6 13z"/></svg>
         </button>
       </div>
       <div class="body">
@@ -499,7 +500,7 @@ function renderNav(){
     const b = document.createElement("button");
     b.className = activeNav === n.id ? "active" : "";
     b.setAttribute("aria-label", n.label);
-    b.innerHTML = `<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${n.svg}</svg>`;
+    b.innerHTML = `<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${n.svg}</svg>`;
     b.onclick = () => {
       activeNav = n.id; renderNav();
       if (n.id !== "home") toast(`«${n.label}» ekrani`);
