@@ -12,6 +12,8 @@
 | flame-game-dev | miles990/claude-software-skills `domain-applications/game-development/flame` (73632f2) | MIT | Flame: core / systems / templates |
 | 2d-games, 3d-games, web-games, mobile-games, game-design, engine-selection | sickn33/agentic-awesome-skills `skills/game-development` (0a7264cf) | MIT | принципы геймдизайна и выбора движка |
 | dart-*, flutter-* (25 шт.) | flutter/agent-plugins `skills` (0ffe369), официальные от Flutter | BSD-3-Clause | Dart/Flutter: тесты, роутинг, layout, http, локализация |
+| flutter-webview, flutter-persistence | thiennc-tesoglobal/flutter-skills `skills/` (a696db8) | BSD-3-Clause | WebView для игр: мост JS↔Flutter, офлайн, жизненный цикл; кеш, офлайн-синхронизация, миграции |
+| flutter-caching-data, flutter-working-with-databases | flutter/skills (4306877), официальные; в апреле 2026 удалены Flutter из репозитория, взята последняя версия | BSD-3-Clause | хранение скачанных игр и прогресса: файлы, shared_preferences, SQLite |
 
 Не устанавливались: `game-jam` (contentful) — демо, нужна сборка их SDK;
 `bufatechno-webgamedev` — помечен сканером как риск; `tetris` (bergside) — только визуальный стиль.
