@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#170D0A">
+<title>Нарды</title>
+<style>
+:root{
+  --bg:#170D0A; --ink:#F5EEDF; --muted:#BFAE93; --panel:rgba(32,19,13,.94); --line:rgba(255,236,200,.14);
+  --accent:#4CC38A; --accent-ink:#10140F; --gold:#E8C24A; --red:#C2412D;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; user-select:none; -webkit-user-select:none}
+button{font:inherit; color:inherit; cursor:pointer}
+.btn{border:0; border-radius:14px; padding:14px 18px; font-size:16px; font-weight:700; background:rgba(255,236,200,.1); color:var(--ink)}
+.btn.primary{background:var(--accent); color:var(--accent-ink)}
+.btn:disabled{opacity:.55; cursor:default}
+.btn:focus-visible,.seg button:focus-visible,.iconbtn:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.iconbtn{width:42px; height:42px; border-radius:12px; border:0; background:rgba(255,236,200,.1); font-size:19px; display:grid; place-items:center; flex:none}
+.scr{position:fixed; inset:0; display:none; flex-direction:column; z-index:10}
+.scr.on{display:flex}
+
+/* ---- меню ---- */
+#scr-title{overflow-y:auto; background:
+  radial-gradient(120% 60% at 50% 0%, rgba(160,40,32,.45), transparent 60%),
+  radial-gradient(90% 50% at 50% 100%, rgba(232,194,74,.12), transparent 70%), var(--bg)}
+.title-wrap{margin:auto; width:100%; max-width:440px; padding:calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+.logo{text-align:center; margin-bottom:22px}
+.logo .gol{width:84px; height:84px; margin:0 auto 10px; display:block}
+.logo .eyebrow{font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); font-weight:700}
+.logo h1{margin:6px 0 4px; font-size:46px; line-height:1; font-weight:900; letter-spacing:-.01em}
+.logo p{margin:0; color:var(--muted); font-size:14px}
+.field{margin:14px 0}
+.field label{display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 6px 2px; font-weight:700}
+.seg{display:flex; background:rgba(255,236,200,.08); border-radius:14px; padding:4px; gap:4px}
+.seg button{flex:1; border:0; background:transparent; padding:11px 6px; border-radius:11px; font-size:15px; font-weight:700; color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink); color:#21140D}
+.seg-hint{font-size:13px; color:var(--muted); margin:7px 2px 0; min-height:18px}
+.actions{display:flex; flex-direction:column; gap:10px; margin-top:22px}
+.row{display:flex; gap:10px}
+.row .btn{flex:1}
+.stats{text-align:center; color:var(--muted); font-size:13px; margin-top:14px; min-height:18px}
+
+/* ---- правила ---- */
+#scr-rules{background:var(--bg)}
+.top{display:flex; align-items:center; gap:10px; padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+.top h2{margin:0; font-size:18px}
+.rules{overflow-y:auto; padding:4px 20px calc(24px + env(safe-area-inset-bottom)); max-width:640px; margin:0 auto; line-height:1.5; font-size:15px; color:#E9DFCB}
+.rules h3{color:var(--gold); font-size:16px; margin:18px 0 6px}
+.rules ul{padding-left:20px; margin:6px 0}
+
+/* ---- игра ---- */
+#game{background:var(--bg)}
+.hud{display:flex; align-items:center; gap:8px; padding:calc(8px + env(safe-area-inset-top)) 10px 6px}
+.chip{flex:1; min-width:0; display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:14px; background:rgba(255,236,200,.07); border:2px solid transparent; transition:border-color .2s, background .2s}
+.chip.active{border-color:var(--gold); background:rgba(232,194,74,.12)}
+.chip .stone{width:22px; height:22px; border-radius:50%; flex:none; box-shadow:inset 0 -2px 3px rgba(0,0,0,.35)}
+.chip .stone.w{background:radial-gradient(circle at 35% 30%,#FFFBEE,#D8C8A2)}
+.chip .stone.b{background:radial-gradient(circle at 35% 30%,#6A5247,#1B1310)}
+.chip>div{min-width:0; flex:1}
+.chip .nm{font-weight:800; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.chip .sub{font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+@media (max-width:400px){ .chip .stone{display:none} .chip{padding:7px 9px} .hud{gap:6px} }
+#board-wrap{position:relative; flex:1; min-height:0}
+#cv{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none}
+.status{text-align:center; font-size:14px; color:var(--muted); min-height:20px; padding:2px 12px 0}
+.bottom{display:flex; gap:10px; padding:8px 12px calc(12px + env(safe-area-inset-bottom)); max-width:560px; width:100%; margin:0 auto}
+.bottom .btn{padding:14px 12px}
+#b-undo{flex:0 0 auto}
+#b-main{flex:1}
+
+/* ---- модальные окна ---- */
+.modal{position:fixed; inset:0; z-index:30; display:none; align-items:center; justify-content:center; background:rgba(10,6,4,.6); padding:20px}
+.modal.on{display:flex}
+.card{width:100%; max-width:360px; background:var(--panel); border:1px solid var(--line); border-radius:22px; padding:22px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.card h2{margin:0 0 6px; font-size:26px}
+.card p{margin:0 0 16px; color:var(--muted)}
+.card .actions{margin-top:0}
+.big{font-size:44px; line-height:1; margin-bottom:6px}
+
+#toast{position:fixed; left:50%; top:calc(70px + env(safe-area-inset-top)); transform:translate(-50%,-10px); background:rgba(20,12,8,.92); border:1px solid var(--line); color:var(--ink); padding:10px 16px; border-radius:14px; font-size:15px; font-weight:600; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:40; max-width:calc(100% - 32px); text-align:center}
+#toast.on{opacity:1; transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<!-- меню -->
+<section class="scr on" id="scr-title" aria-label="Меню">
+  <div class="title-wrap">
+    <div class="logo">
+      <svg class="gol" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#8E1E1E" stroke="#E8C24A" stroke-width="3"/>
+        <polygon points="50,14 86,50 50,86 14,50" fill="#21140D" stroke="#E8D7B2" stroke-width="2"/>
+        <polygon points="50,26 74,50 50,74 26,50" fill="#D98E2B"/>
+        <circle cx="38" cy="50" r="7" fill="#FFF8E6"/><circle cx="62" cy="50" r="7" fill="#2A1E1A" stroke="#E8D7B2" stroke-width="1.5"/>
+      </svg>
+      <div class="eyebrow">Yardam · Oýunlar</div>
+      <h1>Нарды</h1>
+      <p>Нарды против бота или вдвоём на одном телефоне</p>
+    </div>
+
+    <div class="field">
+      <label id="lbl-mode">Вариант</label>
+      <div class="seg" role="group" aria-labelledby="lbl-mode" id="o-mode">
+        <button data-v="long">Длинные</button><button data-v="short">Короткие</button>
+      </div>
+      <div class="seg-hint" id="mode-hint"></div>
+    </div>
+    <div class="field">
+      <label id="lbl-vs">Соперник</label>
+      <div class="seg" role="group" aria-labelledby="lbl-vs" id="o-vs">
+        <button data-v="bot">Бот</button><button data-v="pvp">Вдвоём</button>
+      </div>
+    </div>
+    <div class="field" id="f-level">
+      <label id="lbl-level">Сложность бота</label>
+      <div class="seg" role="group" aria-labelledby="lbl-level" id="o-level">
+        <button data-v="easy">Лёгкий</button><button data-v="medium">Средний</button><button data-v="hard">Сильный</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="b-resume" hidden>Продолжить партию</button>
+      <button class="btn primary" id="b-new">Новая партия</button>
+      <div class="row">
+        <button class="btn" id="b-rules">Правила</button>
+        <button class="btn" id="b-sound">Звук: вкл</button>
+      </div>
+      <button class="btn" id="b-exit" hidden>← Выйти в Yardam</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<!-- правила -->
+<section class="scr" id="scr-rules" aria-label="Правила">
+  <div class="top"><button class="iconbtn" id="r-back" aria-label="Назад">←</button><h2>Правила</h2></div>
+  <div class="rules">
+    <h3>Общее</h3>
+    <ul>
+      <li>У каждого 15 шашек. Бросьте два кубика и передвиньте шашки на выпавшие числа — одну шашку на оба числа или две шашки по одному.</li>
+      <li>Дубль (одинаковые числа) играется четыре раза.</li>
+      <li>Нужно сыграть столько кубиков, сколько возможно. Если можно сыграть только один из двух — играется больший.</li>
+      <li>Когда все 15 шашек в доме (последняя четверть), их можно выбрасывать. Побеждает тот, кто выбросит все первым. Если у соперника не выброшено ни одной — это <b>марс</b>, двойная победа.</li>
+    </ul>
+    <h3>Длинные нарды</h3>
+    <ul>
+      <li>Все шашки стоят на «голове», оба игрока идут против часовой стрелки.</li>
+      <li>Бить нельзя: на пункт, где стоит хотя бы одна чужая шашка, ходить нельзя.</li>
+      <li>С головы за ход снимается только одна шашка. Исключение — первый ход с дублем 6-6, 4-4 или 3-3: можно снять две.</li>
+      <li>Нельзя ставить «забор» из шести своих пунктов подряд, если впереди него нет ни одной шашки соперника.</li>
+    </ul>
+    <h3>Короткие нарды</h3>
+    <ul>
+      <li>Игроки идут навстречу друг другу из начальной расстановки.</li>
+      <li>Одинокую шашку соперника (блот) можно побить — она уходит на бар и должна войти заново в начало пути, прежде чем соперник сделает другие ходы.</li>
+      <li>На пункт с двумя и более чужими шашками ходить нельзя.</li>
+    </ul>
+    <h3>Управление</h3>
+    <ul>
+      <li>Нажмите на шашку — подсветятся пункты, куда можно пойти. Нажмите на пункт или перетащите шашку.</li>
+      <li>«Отменить» возвращает ход назад, пока вы не нажали «Готово». 💡 — подсказка бота.</li>
+      <li>Партия сохраняется сама — её можно продолжить позже, даже без интернета.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- игра -->
+<section class="scr" id="game" aria-label="Партия">
+  <div class="hud">
+    <button class="iconbtn" id="g-menu" aria-label="Меню партии">☰</button>
+    <div class="chip" id="chip0"><span class="stone w"></span><div><div class="nm" id="nm0">Вы</div><div class="sub" id="sub0"></div></div></div>
+    <div class="chip" id="chip1"><span class="stone b"></span><div><div class="nm" id="nm1">Бот</div><div class="sub" id="sub1"></div></div></div>
+    <button class="iconbtn" id="g-hint" aria-label="Подсказка">💡</button>
+  </div>
+  <div id="board-wrap"><canvas id="cv" aria-label="Доска нард"></canvas></div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div class="bottom">
+    <button class="btn" id="b-undo" disabled>↶ Отменить</button>
+    <button class="btn primary" id="b-main" disabled>Бросить кубики</button>
+  </div>
+</section>
+
+<div class="modal" id="m-pause" role="dialog" aria-modal="true" aria-labelledby="mp-t">
+  <div class="card">
+    <h2 id="mp-t">Пауза</h2>
+    <p>Партия сохранена</p>
+    <div class="actions">
+      <button class="btn primary" id="mp-resume">Продолжить</button>
+      <button class="btn" id="mp-new">Новая партия</button>
+      <button class="btn" id="mp-menu">В меню</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="m-result" role="dialog" aria-modal="true" aria-labelledby="mr-t">
+  <div class="card">
+    <div class="big" id="mr-icon">🏆</div>
+    <h2 id="mr-t">Победа!</h2>
+    <p id="mr-p"></p>
+    <div class="actions">
+      <button class="btn primary" id="mr-again">Ещё партия</button>
+      <button class="btn" id="mr-menu">В меню</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
