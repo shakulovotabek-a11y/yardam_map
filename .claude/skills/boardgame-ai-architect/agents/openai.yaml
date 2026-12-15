@@ -1,0 +1,4 @@
+interface:
+  display_name: "Board Game AI Architect"
+  short_description: "Scope feasibility, probe hardware, design headless engine integration, and choose the right board game AI tech stack"
+  default_prompt: "Use $boardgame-ai-architect to evaluate feasibility, probe my training hardware, and design the engine and AI tech stack for my board game."

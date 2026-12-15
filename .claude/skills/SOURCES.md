@@ -52,3 +52,19 @@
 | ai-behavior-trees-utility-ai | то же, `skills/disciplines/ai-behavior-trees-utility-ai` | Apache-2.0 | код behavior tree и utility AI, чтобы бот не «дёргался» между решениями |
 | puzzle | то же, `skills/genres/puzzle` | Apache-2.0 | тетрис/три в ряд: каскады, отмена хода, проверка решаемости уровней |
 | autonomous-agent-gaming | qodex-ai/ai-agent-skills `skills/autonomous-agent-gaming` (6ea9f00) | не указана | minimax с альфа-бета, MCTS — боты для нард и настольных игр; примеры на Python (только алгоритмы, без сети) |
+| boardgame-ai-architect, boardgame-ai-trainer | Ender-Wiggin2019/boardgame-ai-skills `skills/` (6615ced) | MIT | выбор и обучение ИИ для настольных игр (нарды), дистилляция в лёгкую модель для телефона |
+
+## Найдено поиском по GitHub (декабрь 2026)
+
+| Папка | Источник (коммит) | Лицензия | Для чего в Yardam |
+|---|---|---|---|
+| swiftui-pro | twostraws/SwiftUI-Agent-Skill (f2920b6), 6.8k★, Paul Hudson | MIT | ревью и написание SwiftUI-кода для iOS-версии |
+| single-file-game | mollyneko/single-file-game (88db9ee) | MIT | офлайн-игра одним HTML-файлом без внешних ресурсов + проверка `check_single_file.py` — наш формат пакетов |
+| threejs-game-director, threejs-gameplay-systems, threejs-aaa-graphics-builder, threejs-aaa-vfx-builder, threejs-game-ui-designer, threejs-debug-profiler, threejs-qa-release | majidmanzarpour/threejs-game-skills `skills/` (def2d5b), 3.8k★ | MIT | 3D-игры на Three.js: геймплей, процедурная графика и эффекты, HUD, отладка, бот-плейтесты |
+
+Не взяты из threejs-game-skills: `threejs-3d-generator`, `threejs-audio-generator`, `threejs-image-generator` —
+им нужны платные онлайн-API (Tripo, ElevenLabs, Gemini) и ключи; для офлайн-игр не подходят.
+Не взяты: Donchitos/Claude-Code-Game-Studios (целый фреймворк с хуками и settings.json, имена
+скилов конфликтуют со встроенными), mintdotgg/mint-threejs-skills (завязан на онлайн-сервис Mint и cdn.mint.gg),
+superagents-lab/xcode27-skills (официальные скилы Apple без лицензии на распространение — они уже есть в Xcode 27 на Mac).
+На GitLab подходящих игровых скилов не нашлось.
