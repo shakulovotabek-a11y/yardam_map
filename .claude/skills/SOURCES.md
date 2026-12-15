@@ -21,3 +21,25 @@
 **Осторожно с `web-game-agent/scripts/setup.sh`:** он создаёт `package.json`, `index.html`,
 `src/` в текущей папке и ставит puppeteer + vite. Запускать только внутри папки новой игры
 (`games/<id>/`), не в корне репозитория.
+
+## iOS / Swift
+
+Из dpearson2699/swift-ios-skills `skills/` (коммит 0f7263c), лицензия PolyForm Perimeter 1.0.0
+(можно использовать и распространять с уведомлением, нельзя делать конкурирующий продукт) —
+полный текст в `LICENSE-swift-ios-skills.md`. Required Notice: Copyright (c) 2025 dpearson2699.
+Папки `evals/` (тестовые наборы автора) не копировались.
+
+| Папка | Для чего в Yardam |
+|---|---|
+| swiftui-webkit | экран игры: WebView/WKWebView, локальный HTML (`loadFileURL`), мост JS → Swift для `exit` |
+| ios-networking | скачивание пакетов игр и каталога `/api/games` через URLSession |
+| background-processing | докачка игр в фоне (BGTaskScheduler) |
+| cryptokit | проверка sha256 скачанного zip |
+| swiftdata | установленные игры, рекорды, прогресс |
+| spritekit | нативные 2D-игры (тетрис, гёль, нарды) |
+| scenekit, realitykit | нативное 3D (SceneKit — только поддержка, новое 3D — RealityKit) |
+| gamekit | Game Center: таблицы рекордов, достижения |
+| swiftui-navigation, swiftui-patterns, swiftui-gestures, swiftui-performance | экраны, бургер-меню, жесты, производительность |
+| swift-concurrency, swift-testing | async/await без гонок данных, тесты |
+| mapkit | карта Туркменистана на iOS |
+| ios-simulator | запуск и проверка в симуляторе (`xcrun simctl`, нужен Mac с Xcode) |
