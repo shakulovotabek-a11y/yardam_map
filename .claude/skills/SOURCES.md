@@ -1,0 +1,21 @@
+# Скилы Claude Code для игр Yardam
+
+Установлены из открытых репозиториев. Ниже указан коммит, из которого взята каждая копия.
+Обновлять вручную: скопировать папку заново из того же источника.
+
+| Папка | Источник (коммит) | Лицензия | Для чего |
+|---|---|---|---|
+| game-engine | github/awesome-copilot `skills/game-engine` (ecb0226) | MIT | 2D/3D веб-игры: Canvas, WebGL, Phaser, Three.js |
+| phaser-core | gamedev-skills/awesome-gamedev-agent-skills `skills/web-engines/phaser-core` (5e8c07b) | Apache-2.0 | Phaser 3.90/4: сцены, загрузчик, переходы |
+| web-game-agent | tolitius/salvador `.claude/skills/game` (92c96ce), переименован из `game` | не указана | KAPLAY (2D) / Three.js (3D) + плейтест |
+| flutter-flame-games | mauriciog87/flutter-agent-skill (2a82faa) | не указана | 2D-игры на Flutter + Flame |
+| flame-game-dev | miles990/claude-software-skills `domain-applications/game-development/flame` (73632f2) | MIT | Flame: core / systems / templates |
+| 2d-games, 3d-games, web-games, mobile-games, game-design, engine-selection | sickn33/agentic-awesome-skills `skills/game-development` (0a7264cf) | MIT | принципы геймдизайна и выбора движка |
+| dart-*, flutter-* (25 шт.) | flutter/agent-plugins `skills` (0ffe369), официальные от Flutter | BSD-3-Clause | Dart/Flutter: тесты, роутинг, layout, http, локализация |
+
+Не устанавливались: `game-jam` (contentful) — демо, нужна сборка их SDK;
+`bufatechno-webgamedev` — помечен сканером как риск; `tetris` (bergside) — только визуальный стиль.
+
+**Осторожно с `web-game-agent/scripts/setup.sh`:** он создаёт `package.json`, `index.html`,
+`src/` в текущей папке и ставит puppeteer + vite. Запускать только внутри папки новой игры
+(`games/<id>/`), не в корне репозитория.
