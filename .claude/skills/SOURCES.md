@@ -43,3 +43,12 @@
 | swift-concurrency, swift-testing | async/await без гонок данных, тесты |
 | mapkit | карта Туркменистана на iOS |
 | ios-simulator | запуск и проверка в симуляторе (`xcrun simctl`, нужен Mac с Xcode) |
+
+## Боты (ИИ соперника, работает офлайн на устройстве)
+
+| Папка | Источник (коммит) | Лицензия | Для чего в Yardam |
+|---|---|---|---|
+| game-ai | gamedev-skills/awesome-gamedev-agent-skills `skills/disciplines/game-ai` (5e8c07b) | Apache-2.0 | выбор подхода (FSM, behavior tree, utility), восприятие, steering, A* — боты в гонках и экшен-играх |
+| ai-behavior-trees-utility-ai | то же, `skills/disciplines/ai-behavior-trees-utility-ai` | Apache-2.0 | код behavior tree и utility AI, чтобы бот не «дёргался» между решениями |
+| puzzle | то же, `skills/genres/puzzle` | Apache-2.0 | тетрис/три в ряд: каскады, отмена хода, проверка решаемости уровней |
+| autonomous-agent-gaming | qodex-ai/ai-agent-skills `skills/autonomous-agent-gaming` (6ea9f00) | не указана | minimax с альфа-бета, MCTS — боты для нард и настольных игр; примеры на Python (только алгоритмы, без сети) |
