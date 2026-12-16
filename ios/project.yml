@@ -17,6 +17,7 @@ targets:
   Yardam:
     type: application
     platform: iOS
+    scheme: {}
     sources:
       - path: Yardam/Sources
       - path: Yardam/Assets.xcassets

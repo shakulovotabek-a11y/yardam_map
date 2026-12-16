@@ -25,7 +25,7 @@ struct RootView: View {
                 .tag(0)
             GamesScreen()
                 .tabItem { Label("Игры", systemImage: "gamecontroller") }
-                .badge("new")
+                .badge("новое")
                 .tag(1)
             FavoritesScreen()
                 .tabItem { Label("Избранное", systemImage: "star") }
