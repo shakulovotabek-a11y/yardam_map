@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1F160E">
+<title>Ahalteke</title>
+<style>
+:root{
+  --bg:#1F160E; --ink:#F7EFDF; --muted:#C9B99B; --card:rgba(255,236,200,.07); --line:rgba(255,236,200,.12);
+  --accent:#1F8A4C; --accent-ink:#F4FFF6; --gold:#E9B949; --red:#C2412D; --panel:#F3E7CB; --panel-ink:#33210F;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; user-select:none; -webkit-user-select:none; overscroll-behavior:none}
+button{font:inherit; color:inherit; cursor:pointer}
+.btn{border:0; border-radius:14px; padding:13px 16px; font-size:16px; font-weight:700; background:rgba(255,236,200,.12); color:var(--ink)}
+.btn.primary{background:var(--accent); color:var(--accent-ink)}
+.btn.gold{background:var(--gold); color:#2A1A08}
+.btn:disabled{opacity:.42; cursor:default}
+.btn:focus-visible,.seg button:focus-visible,.iconbtn:focus-visible,.horse:focus-visible,.cup:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.iconbtn{width:42px; height:42px; border-radius:12px; border:0; background:rgba(255,236,200,.12); font-size:19px; display:grid; place-items:center; flex:none}
+.scr{position:fixed; inset:0; display:none; flex-direction:column; z-index:10; background:var(--bg)}
+.scr.on{display:flex}
+.scroll{overflow-y:auto; flex:1; min-height:0}
+.wrap{width:100%; max-width:520px; margin:0 auto; padding:0 18px calc(22px + env(safe-area-inset-bottom))}
+.top{display:flex; align-items:center; gap:10px; padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+.top h2{margin:0; font-size:18px; flex:1}
+.top .money{font-weight:800; color:var(--gold)}
+
+/* ---- меню ---- */
+#scr-title{background:radial-gradient(120% 55% at 50% 0%, rgba(233,185,73,.3), transparent 62%), radial-gradient(90% 60% at 50% 100%, rgba(31,138,76,.28), transparent 70%), var(--bg)}
+.title-wrap{margin:auto; width:100%; max-width:440px; padding:calc(26px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+.logo{text-align:center; margin-bottom:22px}
+.logo canvas{width:190px; height:120px; display:block; margin:0 auto}
+.logo .eyebrow{font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-top:4px}
+.logo h1{margin:6px 0 4px; font-size:44px; line-height:1; font-weight:900}
+.logo p{margin:0; color:var(--muted); font-size:14px}
+.actions{display:flex; flex-direction:column; gap:10px}
+.row{display:flex; gap:10px}
+.row .btn{flex:1}
+.stats{text-align:center; color:var(--muted); font-size:13px; margin-top:16px; line-height:1.5}
+.field{margin:16px 0}
+.field > label{display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 7px 2px; font-weight:700}
+.seg{display:flex; background:rgba(255,236,200,.08); border-radius:14px; padding:4px; gap:4px}
+.seg button{flex:1; border:0; background:transparent; padding:11px 2px; border-radius:11px; font-size:14px; font-weight:700; color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink); color:#1F160E}
+.hint{font-size:13px; color:var(--muted); margin:7px 2px 0; min-height:18px}
+
+/* ---- кони ---- */
+.horses{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+.horse{border:2px solid transparent; background:var(--card); border-radius:16px; padding:8px 10px 10px; text-align:left}
+.horse[aria-pressed="true"]{border-color:var(--gold); background:rgba(233,185,73,.12)}
+.horse canvas{width:100%; height:78px; display:block}
+.horse b{display:block; font-size:15px; margin-top:2px}
+.horse small{display:block; color:var(--muted); font-size:11px; line-height:1.3; min-height:28px; margin:2px 0 6px}
+.st{display:grid; grid-template-columns:62px 1fr; align-items:center; gap:3px 6px; font-size:10px; color:var(--muted); letter-spacing:.04em; text-transform:uppercase}
+.st i{height:5px; border-radius:3px; background:rgba(255,236,200,.12); position:relative; overflow:hidden}
+.st i::after{content:""; position:absolute; inset:0; width:var(--w); background:var(--gold); border-radius:3px}
+
+/* ---- карьера ---- */
+.ups{background:var(--card); border-radius:16px; padding:4px 12px}
+.up{display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line)}
+.up:first-child{border-top:0}
+.up .nm{flex:1; font-weight:800}
+.up .nm small{display:block; font-weight:600; color:var(--muted); font-size:12px}
+.pips{display:flex; gap:3px; margin-top:4px}
+.pips span{width:14px; height:5px; border-radius:3px; background:rgba(255,236,200,.15)}
+.pips span.on{background:var(--gold)}
+.up .btn{padding:9px 12px; font-size:14px; min-width:92px}
+.cups{display:flex; flex-direction:column; gap:8px}
+.cup{display:flex; align-items:center; gap:12px; border:2px solid transparent; background:var(--card); border-radius:14px; padding:11px 12px; text-align:left}
+.cup[aria-pressed="true"]{border-color:var(--gold)}
+.cup:disabled{opacity:.4}
+.cup .medal{font-size:24px; width:30px; text-align:center}
+.cup .nm{flex:1; font-weight:800}
+.cup .nm small{display:block; color:var(--muted); font-weight:600; font-size:12px}
+.cup .pz{font-weight:800; color:var(--gold); font-size:14px}
+.sticky{position:sticky; bottom:0; padding:12px 0 0; background:linear-gradient(transparent, var(--bg) 30%)}
+
+/* ---- текст ---- */
+.rules{line-height:1.5; font-size:15px; color:#EDE3CF}
+.rules h3{color:var(--gold); font-size:16px; margin:18px 0 6px}
+.rules ul{margin:0; padding-left:20px}
+.rules li{margin:4px 0}
+
+/* ---- забег ---- */
+#scr-race{background:#BFD6DE}
+#cv{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none}
+.hud{position:absolute; left:0; right:0; top:0; display:flex; align-items:flex-start; gap:8px; padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left)); pointer-events:none}
+.hud > *{pointer-events:auto}
+.chip{background:rgba(25,17,10,.72); color:var(--ink); border-radius:12px; padding:5px 10px; text-align:center; flex:none}
+.chip b{display:block; font-size:19px; line-height:1.15; font-variant-numeric:tabular-nums}
+.chip span{font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.hud .grow{flex:1}
+.hud .iconbtn{background:rgba(25,17,10,.72)}
+.sta{position:absolute; left:calc(10px + env(safe-area-inset-left)); right:calc(10px + env(safe-area-inset-right)); top:calc(64px + env(safe-area-inset-top)); pointer-events:none}
+.sta .bar{height:12px; border-radius:6px; background:rgba(25,17,10,.6); overflow:hidden; position:relative}
+.sta .bar i{position:absolute; left:0; top:0; bottom:0; background:linear-gradient(90deg,#C2412D,#E9B949 35%,#3FB36B 70%); border-radius:6px}
+.sta .lbl{display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:#1F160E; margin-top:3px; text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.sta .lbl.go{color:#0F6B36}
+.comment{position:absolute; left:50%; top:calc(100px + env(safe-area-inset-top)); transform:translateX(-50%); background:rgba(25,17,10,.78); color:var(--ink); padding:7px 14px; border-radius:12px; font-size:14px; font-weight:700; white-space:nowrap; max-width:calc(100% - 24px); overflow:hidden; text-overflow:ellipsis; opacity:0; transition:opacity .25s; pointer-events:none}
+.comment.on{opacity:1}
+.count{position:absolute; left:50%; top:38%; transform:translate(-50%,-50%); font-size:84px; font-weight:900; color:#fff; text-shadow:0 4px 18px rgba(0,0,0,.45); pointer-events:none}
+.pad{position:absolute; bottom:calc(14px + env(safe-area-inset-bottom)); display:flex; gap:10px; align-items:flex-end}
+.pad.l{left:calc(12px + env(safe-area-inset-left)); flex-direction:column}
+.pad.r{right:calc(12px + env(safe-area-inset-right))}
+.pb{border:0; border-radius:18px; background:rgba(25,17,10,.74); color:var(--ink); font-weight:900; touch-action:none; box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.pb.lane{width:64px; height:58px; font-size:24px}
+.pb.whip{width:76px; height:76px; font-size:13px; line-height:1.15}
+.pb.whip em{display:block; font-style:normal; font-size:15px; color:var(--gold); letter-spacing:2px}
+.pb.urge{width:116px; height:116px; border-radius:50%; background:radial-gradient(circle at 50% 35%, #2FB566, #17713D); font-size:18px; letter-spacing:.04em}
+.pb.urge.on{transform:scale(.94); background:radial-gradient(circle at 50% 35%, #46D27E, #1F8A4C); box-shadow:0 0 0 6px rgba(70,210,126,.35)}
+.pb:disabled{opacity:.4}
+@media (orientation:landscape) and (max-height:500px){
+  .pad.l{flex-direction:row}
+  .pb.urge{width:100px; height:100px}
+  .sta{left:auto; width:44%; right:calc(64px + env(safe-area-inset-right)); top:calc(10px + env(safe-area-inset-top))}
+  .comment{top:calc(58px + env(safe-area-inset-top))}
+}
+
+/* ---- модальные окна ---- */
+.modal{position:fixed; inset:0; z-index:30; display:none; align-items:center; justify-content:center; background:rgba(10,6,3,.6); padding:16px}
+.modal.on{display:flex}
+.card{width:100%; max-width:400px; max-height:100%; overflow-y:auto; background:var(--panel); color:var(--panel-ink); border-radius:22px; padding:20px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.card h2{margin:0 0 6px; font-size:24px}
+.card p{margin:0 0 14px; color:#5C4630; line-height:1.45}
+.card .btn{background:rgba(51,33,15,.1); color:var(--panel-ink)}
+.card .btn.primary{background:var(--accent); color:var(--accent-ink)}
+.card .actions{margin-top:14px}
+.big{font-size:46px; line-height:1; margin-bottom:4px}
+table.res{width:100%; border-collapse:collapse; font-size:14px; text-align:left}
+table.res td{padding:6px 4px; border-top:1px solid rgba(51,33,15,.12)}
+table.res td:first-child{width:26px; font-weight:900; text-align:center}
+table.res td.t{text-align:right; font-variant-numeric:tabular-nums; color:#6B5236; white-space:nowrap}
+table.res tr.me{background:rgba(233,185,73,.25); font-weight:800}
+.dot{display:inline-block; width:12px; height:12px; border-radius:4px; vertical-align:-1px; margin-right:6px; border:1px solid rgba(0,0,0,.2)}
+#toast{position:fixed; left:50%; bottom:calc(150px + env(safe-area-inset-bottom)); transform:translate(-50%,10px); background:rgba(20,14,8,.94); color:var(--ink); padding:10px 16px; border-radius:14px; font-size:14px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:40; max-width:calc(100% - 32px); text-align:center}
+#toast.on{opacity:1; transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<section class="scr on" id="scr-title" aria-label="Меню">
+  <div class="title-wrap">
+    <div class="logo">
+      <canvas id="logo-cv" width="380" height="240" aria-hidden="true"></canvas>
+      <div class="eyebrow">Yardam · Oýunlar</div>
+      <h1>Ahalteke</h1>
+      <p>Скачки на ахалтекинцах против жокеев-ботов</p>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="b-career">Карьера</button>
+      <button class="btn" id="b-quick">Быстрый заезд</button>
+      <div class="row">
+        <button class="btn" id="b-rules">Как играть</button>
+        <button class="btn" id="b-sound">Звук: вкл</button>
+      </div>
+      <button class="btn" id="b-exit" hidden>← Выйти в Yardam</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<section class="scr" id="scr-quick" aria-label="Быстрый заезд">
+  <div class="top"><button class="iconbtn" id="q-back" aria-label="Назад">←</button><h2>Быстрый заезд</h2></div>
+  <div class="scroll"><div class="wrap">
+    <div class="field"><label>Конь</label><div class="horses" id="q-horses"></div></div>
+    <div class="field"><label id="lbl-dist">Дистанция</label>
+      <div class="seg" id="o-dist" role="group" aria-labelledby="lbl-dist">
+        <button data-v="1000">1000 м</button><button data-v="1600">1600 м</button><button data-v="2400">2400 м</button>
+      </div>
+    </div>
+    <div class="field"><label id="lbl-level">Соперники</label>
+      <div class="seg" id="o-level" role="group" aria-labelledby="lbl-level">
+        <button data-v="easy">Лёгкие</button><button data-v="medium">Средние</button><button data-v="hard">Сильные</button><button data-v="pro">Мастера</button>
+      </div>
+      <div class="hint" id="q-best"></div>
+    </div>
+    <div class="sticky"><button class="btn primary" id="q-go" style="width:100%">На старт</button></div>
+  </div></div>
+</section>
+
+<section class="scr" id="scr-career" aria-label="Карьера">
+  <div class="top"><button class="iconbtn" id="c-back" aria-label="Назад">←</button><h2 id="c-title">Карьера</h2><span class="money" id="c-money"></span></div>
+  <div class="scroll"><div class="wrap">
+    <div id="c-pick" hidden>
+      <p class="hint" style="font-size:14px">Выберите коня, с которым пройдёте все восемь кубков. Поменять его можно, только начав карьеру заново.</p>
+      <div class="horses" id="c-horses"></div>
+      <div class="sticky"><button class="btn primary" id="c-start" style="width:100%">Начать карьеру</button></div>
+    </div>
+    <div id="c-main" hidden>
+      <div class="field"><label>Тренировки</label><div class="ups" id="c-ups"></div></div>
+      <div class="field"><label>Кубки</label><div class="cups" id="c-cups"></div></div>
+      <div class="sticky">
+        <button class="btn primary" id="c-go" style="width:100%">На старт</button>
+        <button class="btn" id="c-reset" style="width:100%; margin-top:8px; background:transparent; color:var(--muted); font-size:14px">Начать карьеру заново</button>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="scr" id="scr-rules" aria-label="Как играть">
+  <div class="top"><button class="iconbtn" id="r-back" aria-label="Назад">←</button><h2>Как играть</h2></div>
+  <div class="scroll"><div class="wrap rules">
+    <h3>Забег</h3>
+    <ul>
+      <li>Шесть коней на овальном ипподроме. Кто первым пересечёт финиш — победил.</li>
+      <li>Нажмите «Гнать» сразу по сигналу старта — конь прыгнет вперёд. Раньше сигнала — фальстарт и потеря времени.</li>
+    </ul>
+    <h3>Силы коня</h3>
+    <ul>
+      <li>Отпущенная кнопка — ровный ход: конь бежит экономно. Удерживайте «Гнать» — конь идёт на пределе, но быстро тратит силы.</li>
+      <li>Полоска сверху показывает силы и сколько метров можно гнать в полную силу. Когда до финиша меньше этого — жмите и не отпускайте.</li>
+      <li>Без сил конь резко сбавляет. Плеть даёт короткий рывок, их всего три на забег.</li>
+    </ul>
+    <h3>Дорожки</h3>
+    <ul>
+      <li>Кнопки ▲ ▼ (или свайп по экрану) меняют дорожку. Верхняя дорожка — у бровки: на поворотах путь по ней короче.</li>
+      <li>Сразу за другим конём бежать легче, силы тратятся медленнее. Но если впереди конь медленнее вас — вы упрётесь в него, обходите сбоку.</li>
+    </ul>
+    <h3>Карьера</h3>
+    <ul>
+      <li>Восемь кубков от 1000 до 2400 метров. Место в тройке открывает следующий кубок.</li>
+      <li>Призовые тратьте на тренировки: скорость, выносливость, разгон.</li>
+    </ul>
+    <h3>Кони</h3>
+    <ul>
+      <li>Ахалтекинская порода выведена в Туркменистане; эти кони славятся выносливостью и металлическим блеском шерсти. Клички и забеги в игре придуманы.</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="scr" id="scr-race" aria-label="Забег">
+  <canvas id="cv" aria-label="Ипподром"></canvas>
+  <div class="hud">
+    <div class="chip"><b id="h-pos">1/6</b><span>место</span></div>
+    <div class="chip"><b id="h-rem">1000</b><span>м до финиша</span></div>
+    <div class="chip"><b id="h-spd">0</b><span>км/ч</span></div>
+    <div class="grow"></div>
+    <button class="iconbtn" id="g-pause" aria-label="Пауза">⏸</button>
+  </div>
+  <div class="sta"><div class="bar"><i id="sta-i"></i></div><div class="lbl" id="sta-l"><span id="sta-a">Силы</span><span id="sta-b"></span></div></div>
+  <div class="comment" id="comment"></div>
+  <div class="count" id="count" hidden>3</div>
+  <div class="pad l">
+    <button class="pb lane" id="b-up" aria-label="Дорожка ближе к бровке">▲</button>
+    <button class="pb lane" id="b-down" aria-label="Дорожка дальше от бровки">▼</button>
+  </div>
+  <div class="pad r">
+    <button class="pb whip" id="b-whip" aria-label="Плеть">Плеть<em id="whips">●●●</em></button>
+    <button class="pb urge" id="b-urge" aria-label="Гнать (удерживать)">ГНАТЬ</button>
+  </div>
+</section>
+
+<div class="modal" id="m-pause" role="dialog" aria-modal="true" aria-labelledby="mp-t">
+  <div class="card">
+    <h2 id="mp-t">Пауза</h2>
+    <div class="actions">
+      <button class="btn primary" id="mp-resume">Продолжить</button>
+      <button class="btn" id="mp-restart">Заново</button>
+      <button class="btn" id="mp-menu">Выйти из забега</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="m-result" role="dialog" aria-modal="true" aria-labelledby="mr-t">
+  <div class="card">
+    <div class="big" id="mr-icon">🏆</div>
+    <h2 id="mr-t"></h2>
+    <p id="mr-p"></p>
+    <table class="res" id="mr-table"></table>
+    <div class="actions">
+      <button class="btn primary" id="mr-next">Дальше</button>
+      <button class="btn" id="mr-again">Ещё раз</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

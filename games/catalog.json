@@ -116,6 +116,27 @@
         "size": 31131,
         "sha256": "5502f121d047dea4d8b63c254278e8c32bb25cff362dfd4f1398d79c61e366b9"
       }
+    },
+    {
+      "id": "ahalteke",
+      "title": "Ahalteke",
+      "genre": "Скачки",
+      "description": "Скачки на ахалтекинцах против пяти жокеев-ботов: берегите силы коня, держитесь у бровки на поворотах и рвитесь к финишу вовремя. Карьера из 8 кубков с тренировками.",
+      "tags": [
+        "5 коней",
+        "карьера",
+        "офлайн"
+      ],
+      "status": "available",
+      "version": "1.0.0",
+      "entry": "index.html",
+      "orientation": "any",
+      "minAppVersion": "1.0.0",
+      "package": {
+        "url": "/games/packages/ahalteke-1.0.0.zip",
+        "size": 26767,
+        "sha256": "2ee97d11052a6e38fbf79fe3fb89e56f3fe322f95677d960ad234cc1048dd117"
+      }
     }
   ]
 }
