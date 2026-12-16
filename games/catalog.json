@@ -1,0 +1,142 @@
+{
+  "games": [
+    {
+      "id": "race3d",
+      "title": "Ýaryş 3D",
+      "genre": "3D-гонки",
+      "description": "Гонка против бота по Туркменистану: пустыня Каракумы, серпантин Копетдага, арчовый лес и берег Каспия.",
+      "tags": [
+        "5 машин",
+        "4 локации",
+        "офлайн"
+      ],
+      "status": "available",
+      "version": "1.0.0",
+      "entry": "index.html",
+      "orientation": "any",
+      "minAppVersion": "1.0.0",
+      "package": {
+        "url": "/games/packages/race3d-1.0.0.zip",
+        "size": 184140,
+        "sha256": "718eb223998e950697fa23e2b0edfdff0754f330921890b309d122de6306e59c"
+      }
+    },
+    {
+      "id": "velayat",
+      "title": "Угадай велаят",
+      "genre": "Викторина",
+      "description": "Найдите на карте город или велаят быстрее таймера.",
+      "tags": [
+        "2D",
+        "карта"
+      ],
+      "status": "soon"
+    },
+    {
+      "id": "gol",
+      "title": "Гёль",
+      "genre": "Три в ряд",
+      "description": "Три в ряд на узорах туркменских ковров: 24 ковра с целями и звёздами или дуэль с ботом на одной доске — по очереди, кто наберёт больше.",
+      "tags": [
+        "24 уровня",
+        "дуэль с ботом",
+        "офлайн"
+      ],
+      "status": "available",
+      "version": "1.0.0",
+      "entry": "index.html",
+      "orientation": "any",
+      "minAppVersion": "1.0.0",
+      "package": {
+        "url": "/games/packages/gol-1.0.0.zip",
+        "size": 23669,
+        "sha256": "2e370075f6b019b59246c396ac64b0144d9e139b3b1ccea1b04cb759350255eb"
+      }
+    },
+    {
+      "id": "nardy",
+      "title": "Нарды",
+      "genre": "Настольная",
+      "description": "Длинные и короткие нарды против бота (три уровня силы) или вдвоём на одном телефоне. Доска в узорах туркменского ковра.",
+      "tags": [
+        "2 варианта",
+        "бот",
+        "вдвоём",
+        "офлайн"
+      ],
+      "status": "available",
+      "version": "1.0.0",
+      "entry": "index.html",
+      "orientation": "any",
+      "minAppVersion": "1.0.0",
+      "package": {
+        "url": "/games/packages/nardy-1.0.0.zip",
+        "size": 21982,
+        "sha256": "19cc8f9a32e3630493684ecffb8bd701e4e694d5708e39e75c2a8f3882574974"
+      }
+    },
+    {
+      "id": "halycy",
+      "title": "Halyçy",
+      "genre": "Головоломка",
+      "description": "Падающие узоры: собирайте ряды, и из них соткётся ваш ковёр. Марафон или дуэль с ботом (три уровня), где собранные ряды летят сопернику.",
+      "tags": [
+        "дуэль с ботом",
+        "марафон",
+        "офлайн"
+      ],
+      "status": "available",
+      "version": "1.0.0",
+      "entry": "index.html",
+      "orientation": "any",
+      "minAppVersion": "1.0.0",
+      "package": {
+        "url": "/games/packages/halycy-1.0.0.zip",
+        "size": 22304,
+        "sha256": "85ed93588cb956f510f8d9e8da9a6997ddac2786f5968d95c4cd63c36a1ac2c9"
+      }
+    },
+    {
+      "id": "kerwen",
+      "title": "Kerwen",
+      "genre": "Приключение",
+      "description": "Караван Шёлкового пути: покупайте шёлк, ковры и пряности, ведите верблюдов через Каракумы между Мервом, Нисой и Гурганджем и обгоните купца-соперника.",
+      "tags": [
+        "10 древних городов",
+        "соперник-бот",
+        "офлайн"
+      ],
+      "status": "available",
+      "version": "1.0.0",
+      "entry": "index.html",
+      "orientation": "any",
+      "minAppVersion": "1.0.0",
+      "package": {
+        "url": "/games/packages/kerwen-1.0.0.zip",
+        "size": 31131,
+        "sha256": "5502f121d047dea4d8b63c254278e8c32bb25cff362dfd4f1398d79c61e366b9"
+      }
+    },
+    {
+      "id": "ahalteke",
+      "title": "Ahalteke",
+      "genre": "Скачки",
+      "description": "Скачки на ахалтекинцах против пяти жокеев-ботов: берегите силы коня, держитесь у бровки на поворотах и рвитесь к финишу вовремя. Карьера из 8 кубков с тренировками.",
+      "tags": [
+        "5 коней",
+        "карьера",
+        "офлайн"
+      ],
+      "status": "available",
+      "version": "1.0.0",
+      "entry": "index.html",
+      "orientation": "any",
+      "minAppVersion": "1.0.0",
+      "package": {
+        "url": "/games/packages/ahalteke-1.0.0.zip",
+        "size": 26767,
+        "sha256": "2ee97d11052a6e38fbf79fe3fb89e56f3fe322f95677d960ad234cc1048dd117"
+      }
+    }
+  ]
+}

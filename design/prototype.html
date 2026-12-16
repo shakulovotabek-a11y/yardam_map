@@ -821,6 +821,79 @@ h1{
 }
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 
+/* ---------- бургер-меню ---------- */
+.burger{
+  flex:none; width:30px; height:30px; margin:-4px -2px -4px -4px; border:0; border-radius:9px;
+  background:transparent; display:grid; place-items:center; cursor:pointer; color:#4A4332;
+}
+.burger:hover{background:#F3EEDF}
+.scrim{position:absolute; inset:0; background:rgba(20,16,8,.38); z-index:1160; opacity:0; pointer-events:none; transition:opacity .25s}
+.scrim.open{opacity:1; pointer-events:auto}
+.drawer{
+  position:absolute; top:0; bottom:0; left:0; width:78%; z-index:1170; background:#FFFDF7;
+  padding:58px 12px 24px; display:flex; flex-direction:column; gap:4px;
+  box-shadow:8px 0 32px rgba(40,30,10,.25); transform:translateX(-105%); transition:transform .28s cubic-bezier(.32,.72,.33,1);
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex; align-items:center; gap:12px; padding:4px 10px 16px; border-bottom:1px solid #EFE8D6; margin-bottom:8px}
+.app-logo{width:42px; height:42px; border-radius:12px; background:#1E7A4F; color:#fff; display:grid; place-items:center; font-weight:800; font-size:20px}
+.drawer-head b{display:block; font-size:16px}
+.drawer-head span{font-size:12.5px; color:#8A8068}
+.nav-item{
+  display:flex; align-items:center; gap:12px; width:100%; border:0; background:transparent; text-align:left;
+  font:inherit; font-size:15px; font-weight:600; color:#3A3424; padding:12px 12px; border-radius:12px; cursor:pointer;
+}
+.nav-item:hover{background:#F4EFE1}
+.nav-item.active{background:#E3F0E8; color:#1E7A4F}
+.nav-item .ic{width:22px; text-align:center; font-size:17px}
+.nav-item .new{margin-left:auto; background:#E8C24A; color:#3A2E05; font-size:11px; font-weight:700; border-radius:999px; padding:2px 8px}
+.drawer-foot{margin-top:auto; font-size:12px; color:#A39A82; padding:0 12px}
+@media (prefers-reduced-motion: reduce){ .drawer,.scrim{transition:none} }
+
+/* ---------- экран «Игры» ---------- */
+.games{
+  position:absolute; inset:0; z-index:1180; background:#F4EFE2; padding:52px 0 24px;
+  display:flex; flex-direction:column; transform:translateX(100%); transition:transform .3s cubic-bezier(.32,.72,.33,1);
+}
+.games.open{transform:translateX(0)}
+@media (prefers-reduced-motion: reduce){ .games{transition:none} }
+.games-bar{display:flex; align-items:center; gap:8px; padding:4px 12px 0}
+.games-bar h2{margin:0; font-size:20px}
+.back{width:38px; height:38px; border:0; border-radius:12px; background:#FFFFFF; font-size:18px; cursor:pointer; box-shadow:0 2px 8px rgba(60,50,20,.12)}
+.games-sub{margin:8px 16px 10px; font-size:13px; color:#7A715B; line-height:1.45}
+.net{display:flex; align-items:center; justify-content:space-between; margin:0 16px 12px; padding:10px 12px;
+  background:#FFFFFF; border-radius:12px; font-size:13px; color:#4A4332}
+.net b{font-weight:600}
+.switch{position:relative; width:42px; height:24px; border-radius:12px; background:#D8D2C0; border:0; cursor:pointer; flex:none}
+.switch::after{content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:left .2s; box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch[aria-checked="true"]{background:#C4453C}
+.switch[aria-checked="true"]::after{left:21px}
+.games-list{flex:1; min-height:0; overflow:auto; padding:0 16px 8px; display:flex; flex-direction:column; gap:12px}
+.gcard{flex:none; background:#FFFFFF; border-radius:18px; overflow:hidden; box-shadow:0 2px 10px rgba(60,50,20,.1)}
+.gcover{height:118px; position:relative; display:flex; align-items:flex-end; padding:12px 14px; color:#fff}
+.gcover .gt{font-size:24px; font-weight:900; font-style:italic; letter-spacing:-.01em; text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.gcover .gk{position:absolute; top:10px; left:12px; font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  background:rgba(0,0,0,.28); border-radius:999px; padding:3px 9px}
+.gbody{padding:12px 14px 14px}
+.gdesc{margin:0 0 8px; font-size:13px; color:#5F5745; line-height:1.45}
+.gmeta{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.gmeta span{font-size:11.5px; background:#F1ECDD; color:#5F5745; border-radius:999px; padding:3px 9px}
+.gactions{display:flex; gap:8px; align-items:center}
+.gactions .btn{flex:1; padding:11px 0; font-size:14px}
+.gactions .btn[disabled]{opacity:.55; cursor:default}
+.gdel{border:0; background:transparent; color:#8A8068; font:inherit; font-size:13px; cursor:pointer; padding:8px}
+.prog{flex:1; height:42px; border-radius:13px; background:#EFEBDD; position:relative; overflow:hidden; font-size:13px; font-weight:600;
+  display:flex; align-items:center; justify-content:center; color:#3A3424}
+.prog i{position:absolute; inset:0 auto 0 0; background:#BFE2CF; width:0}
+.prog span{position:relative}
+.gcard.soon .gcover{filter:saturate(.55)}
+/* полноэкранная игра внутри приложения */
+.player{position:absolute; inset:0; z-index:1190; background:#0E1510; padding-top:40px; display:none}
+.player.open{display:block}
+.player iframe{width:100%; height:100%; border:0; display:block}
+.player-close{position:absolute; top:6px; right:14px; z-index:2; border:0; border-radius:10px; background:rgba(255,255,255,.14);
+  color:#fff; font:inherit; font-size:12px; font-weight:600; padding:6px 10px; cursor:pointer}
+
 /* ---------- annotations ---------- */
 .notes{display:flex; flex-direction:column; gap:20px; max-width:520px}
 .note{
@@ -852,7 +925,7 @@ h1{
 
         <div class="appbar">
           <div class="searchbox">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9A9077" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+            <button class="burger" id="burger" aria-label="Открыть меню"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
             <input id="q" type="text" placeholder="Поиск: аптека, отель, кафе…" autocomplete="off">
           </div>
           <div class="results" id="results"></div>
@@ -876,6 +949,22 @@ h1{
         </div>
 
         <div class="toast" id="toast"></div>
+        <div class="scrim" id="scrim"></div>
+        <nav class="drawer" id="drawer" aria-label="Главное меню">
+          <div class="drawer-head"><div class="app-logo">Y</div><div><b>Yardam</b><span>Карта Туркменистана</span></div></div>
+          <button class="nav-item active" data-nav="map"><span class="ic">🗺️</span>Карта</button>
+          <button class="nav-item" data-nav="games"><span class="ic">🎮</span>Игры<span class="new">новое</span></button>
+          <button class="nav-item" data-nav="fav"><span class="ic">⭐</span>Избранное</button>
+          <button class="nav-item" data-nav="settings"><span class="ic">⚙️</span>Настройки</button>
+          <div class="drawer-foot">Yardam 1.0 · игры работают офлайн</div>
+        </nav>
+        <section class="games" id="games" aria-label="Игры">
+          <div class="games-bar"><button class="back" id="games-back" aria-label="Назад к карте">←</button><h2>Игры</h2></div>
+          <p class="games-sub">Игры скачиваются с сервера Yardam один раз, а потом запускаются без интернета.</p>
+          <div class="net"><span>Без интернета <b id="net-state">· сеть есть</b></span><button class="switch" id="net-switch" role="switch" aria-checked="false" aria-label="Режим без интернета"></button></div>
+          <div class="games-list" id="games-list"></div>
+        </section>
+        <div class="player" id="player"><button class="player-close" id="player-close">✕ Закрыть</button><iframe id="player-frame" title="Игра" allow="autoplay; fullscreen"></iframe></div>
         <div class="homebar"></div>
       </div>
     </div>
@@ -894,6 +983,15 @@ h1{
       <div class="note">
         <h2>Категории меток</h2>
         <div class="legend" id="legend"></div>
+      </div>
+      <div class="note">
+        <h2>Игры (бургер-меню → «Игры»)</h2>
+        <ul>
+          <li>каталог приходит с сервера (<b>GET /api/games</b>), игра скачивается архивом один раз;</li>
+          <li>после скачивания работает <b>без интернета</b> — включите «Без интернета» и нажмите «Играть»;</li>
+          <li><b>Ýaryş 3D</b> — гонки против бота: 5 машин, 4 локации (пустыня, горы, лес, побережье), реалистичная физика поворотов;</li>
+          <li>в приложении игра открывается во встроенном WebView, «Выйти в Yardam» возвращает на карту.</li>
+        </ul>
       </div>
       <div class="note">
         <h2>Что будет иначе в реальном приложении</h2>
@@ -1201,4 +1299,106 @@ Object.values(CATS).forEach(c => {
 });
 
 renderChips(); renderMarkers();
+
+/* ---------- бургер-меню ---------- */
+const drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+function setDrawer(open){ drawer.classList.toggle("open", open); scrim.classList.toggle("open", open); }
+document.getElementById("burger").onclick = () => setDrawer(true);
+scrim.onclick = () => setDrawer(false);
+document.querySelectorAll(".nav-item").forEach(b => b.onclick = () => {
+  const to = b.dataset.nav;
+  if (to === "fav" || to === "settings"){ setDrawer(false); toast("Раздел появится позже"); return; }
+  document.querySelectorAll(".nav-item").forEach(x => x.classList.toggle("active", x === b));
+  setDrawer(false);
+  document.getElementById("games").classList.toggle("open", to === "games");
+  if (to === "games") renderGames();
+});
+document.getElementById("games-back").onclick = () => {
+  document.getElementById("games").classList.remove("open");
+  document.querySelectorAll(".nav-item").forEach(x => x.classList.toggle("active", x.dataset.nav === "map"));
+};
+
+/* ---------- игры: каталог с сервера (копия ответа GET /api/games, см. games/catalog.json) ---------- */
+const GAMES_CATALOG = {"games": [{"id": "race3d", "title": "Ýaryş 3D", "genre": "3D-гонки", "description": "Гонка против бота по Туркменистану: пустыня Каракумы, серпантин Копетдага, арчовый лес и берег Каспия.", "tags": ["5 машин", "4 локации", "офлайн"], "status": "available", "version": "1.0.0", "entry": "index.html", "orientation": "any", "minAppVersion": "1.0.0", "package": {"url": "/games/packages/race3d-1.0.0.zip", "size": 184140, "sha256": "718eb223998e950697fa23e2b0edfdff0754f330921890b309d122de6306e59c"}}, {"id": "velayat", "title": "Угадай велаят", "genre": "Викторина", "description": "Найдите на карте город или велаят быстрее таймера.", "tags": ["2D", "карта"], "status": "soon"}, {"id": "gol", "title": "Гёль", "genre": "Три в ряд", "description": "Три в ряд на узорах туркменских ковров: 24 ковра с целями и звёздами или дуэль с ботом на одной доске — по очереди, кто наберёт больше.", "tags": ["24 уровня", "дуэль с ботом", "офлайн"], "status": "available", "version": "1.0.0", "entry": "index.html", "orientation": "any", "minAppVersion": "1.0.0", "package": {"url": "/games/packages/gol-1.0.0.zip", "size": 23669, "sha256": "2e370075f6b019b59246c396ac64b0144d9e139b3b1ccea1b04cb759350255eb"}}, {"id": "nardy", "title": "Нарды", "genre": "Настольная", "description": "Длинные и короткие нарды против бота (три уровня силы) или вдвоём на одном телефоне. Доска в узорах туркменского ковра.", "tags": ["2 варианта", "бот", "вдвоём", "офлайн"], "status": "available", "version": "1.0.0", "entry": "index.html", "orientation": "any", "minAppVersion": "1.0.0", "package": {"url": "/games/packages/nardy-1.0.0.zip", "size": 21982, "sha256": "19cc8f9a32e3630493684ecffb8bd701e4e694d5708e39e75c2a8f3882574974"}}, {"id": "halycy", "title": "Halyçy", "genre": "Головоломка", "description": "Падающие узоры: собирайте ряды, и из них соткётся ваш ковёр. Марафон или дуэль с ботом (три уровня), где собранные ряды летят сопернику.", "tags": ["дуэль с ботом", "марафон", "офлайн"], "status": "available", "version": "1.0.0", "entry": "index.html", "orientation": "any", "minAppVersion": "1.0.0", "package": {"url": "/games/packages/halycy-1.0.0.zip", "size": 22304, "sha256": "85ed93588cb956f510f8d9e8da9a6997ddac2786f5968d95c4cd63c36a1ac2c9"}}, {"id": "kerwen", "title": "Kerwen", "genre": "Приключение", "description": "Караван Шёлкового пути: покупайте шёлк, ковры и пряности, ведите верблюдов через Каракумы между Мервом, Нисой и Гурганджем и обгоните купца-соперника.", "tags": ["10 древних городов", "соперник-бот", "офлайн"], "status": "available", "version": "1.0.0", "entry": "index.html", "orientation": "any", "minAppVersion": "1.0.0", "package": {"url": "/games/packages/kerwen-1.0.0.zip", "size": 31131, "sha256": "5502f121d047dea4d8b63c254278e8c32bb25cff362dfd4f1398d79c61e366b9"}}, {"id": "ahalteke", "title": "Ahalteke", "genre": "Скачки", "description": "Скачки на ахалтекинцах против пяти жокеев-ботов: берегите силы коня, держитесь у бровки на поворотах и рвитесь к финишу вовремя. Карьера из 8 кубков с тренировками.", "tags": ["5 коней", "карьера", "офлайн"], "status": "available", "version": "1.0.0", "entry": "index.html", "orientation": "any", "minAppVersion": "1.0.0", "package": {"url": "/games/packages/ahalteke-1.0.0.zip", "size": 26767, "sha256": "2ee97d11052a6e38fbf79fe3fb89e56f3fe322f95677d960ad234cc1048dd117"}}]};
+const GAME_COVERS = {
+  race3d:  "linear-gradient(135deg,#F4A766 0%,#C9944D 45%,#3B4F8C 100%)",
+  velayat: "linear-gradient(135deg,#7FB58F,#2E6B4C)",
+  gol:     "linear-gradient(135deg,#C4453C,#7A2A3A)",
+  nardy:   "linear-gradient(135deg,#8A5A3B,#3E2A1C)",
+  halycy:  "linear-gradient(135deg,#C2412D 0%,#8E3A7A 55%,#2C4E8F 100%)",
+  kerwen:  "linear-gradient(135deg,#E3B93E 0%,#C27A2D 50%,#6B3A1E 100%)",
+  ahalteke: "linear-gradient(135deg,#F0C75E 0%,#3FA36A 55%,#1F5E3A 100%)"
+};
+const gameStore = {
+  get(){ try { return JSON.parse(localStorage.getItem("yardam.games.installed") || "{}"); } catch(e){ return memInstalled; } },
+  set(v){ memInstalled = v; try { localStorage.setItem("yardam.games.installed", JSON.stringify(v)); } catch(e){} }
+};
+let memInstalled = {}, offline = false, downloading = null;
+const kb = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " МБ" : Math.round(n / 1024) + " КБ";
+
+function renderGames(){
+  const list = document.getElementById("games-list"), inst = gameStore.get();
+  list.innerHTML = "";
+  GAMES_CATALOG.games.forEach(g => {
+    const card = document.createElement("article");
+    const ready = g.status === "available", installed = inst[g.id] === g.version;
+    card.className = "gcard" + (ready ? "" : " soon");
+    card.innerHTML = `<div class="gcover" style="background:${GAME_COVERS[g.id] || "#1E7A4F"}"><span class="gk">${g.genre}</span><span class="gt">${g.title}</span></div>
+      <div class="gbody"><p class="gdesc">${g.description}</p>
+      <div class="gmeta">${g.tags.map(t => `<span>${t}</span>`).join("")}${ready ? `<span>${kb(g.package.size)}</span><span>v${g.version}</span>` : ""}</div>
+      <div class="gactions"></div></div>`;
+    const act = card.querySelector(".gactions");
+    if (!ready){
+      act.innerHTML = `<button class="btn ghost" disabled>Скоро</button>`;
+    } else if (downloading && downloading.id === g.id){
+      act.innerHTML = `<div class="prog"><i style="width:${downloading.p * 100}%"></i><span>${downloading.label}</span></div>`;
+    } else if (installed){
+      act.innerHTML = `<button class="btn primary">Играть</button><button class="gdel">Удалить</button>`;
+      act.querySelector(".btn").onclick = () => playGame(g);
+      act.querySelector(".gdel").onclick = () => { const v = gameStore.get(); delete v[g.id]; gameStore.set(v); renderGames(); toast("Игра удалена с устройства"); };
+    } else {
+      act.innerHTML = `<button class="btn primary"${offline ? " disabled" : ""}>${offline ? "Нет сети — скачать нельзя" : "Скачать · " + kb(g.package.size)}</button>`;
+      if (!offline) act.querySelector(".btn").onclick = () => downloadGame(g);
+    }
+    list.appendChild(card);
+  });
+}
+
+// В приложении: dio скачивает архив → проверка sha256 → распаковка в папку приложения.
+// Здесь скачивание имитируется по реальному размеру пакета.
+function downloadGame(g){
+  if (downloading) return;
+  const total = g.package.size, speed = 180 * 1024, t0 = performance.now(), dur = Math.max(1800, total / speed * 1000);
+  downloading = { id: g.id, p: 0, label: "Скачивание…" };
+  (function tick(){
+    const p = Math.min(1, (performance.now() - t0) / dur);
+    if (offline){ downloading = null; renderGames(); toast("Загрузка прервана: нет сети"); return; }
+    downloading.p = p; downloading.label = p < 1 ? `Скачивание ${kb(total * p)} из ${kb(total)}` : "Проверка и распаковка…";
+    renderGames();
+    if (p < 1) return setTimeout(tick, 120);
+    setTimeout(() => {
+      const v = gameStore.get(); v[g.id] = g.version; gameStore.set(v);
+      downloading = null; renderGames(); toast("Игра установлена — работает без интернета");
+    }, 700);
+  })();
+}
+
+const player = document.getElementById("player"), frame = document.getElementById("player-frame");
+function playGame(g){
+  frame.src = "../games/" + g.id + "/" + g.entry;   // в приложении — локальная папка с распакованной игрой
+  player.classList.add("open");
+  frame.addEventListener("load", () => { try { frame.contentWindow.focus(); } catch(e){} }, { once: true });
+}
+function closeGame(){ player.classList.remove("open"); frame.src = "about:blank"; }
+document.getElementById("player-close").onclick = closeGame;
+window.addEventListener("message", e => {
+  if (e.data && e.data.source === "yardam-game" && e.data.type === "exit") closeGame();
+});
+document.getElementById("net-switch").onclick = e => {
+  offline = !offline;
+  e.currentTarget.setAttribute("aria-checked", String(offline));
+  document.getElementById("net-state").textContent = offline ? "· режим полёта" : "· сеть есть";
+  document.querySelector(".statusbar span:last-child").innerHTML = offline ? "✈︎&nbsp;·&nbsp;85%" : "LTE&nbsp;·&nbsp;85%";
+  renderGames();
+};
 </script>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0E1510">
+<title>Ýaryş 3D</title>
+<style>
+:root{
+  --ink:#F3F5F1; --muted:#A9B5AC; --panel:rgba(14,21,16,.82); --panel-solid:#141C16;
+  --line:rgba(255,255,255,.12); --accent:#4CC38A; --accent-ink:#0E1510; --gold:#E8C24A; --red:#E5533D;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; height:100%; overflow:hidden; background:#0E1510; color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; user-select:none; -webkit-user-select:none}
+#gl{position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none}
+#scr-title,#scr-garage,#hud{touch-action:none}
+.scr{position:fixed; inset:0; display:none; flex-direction:column; z-index:10}
+.scr.on{display:flex}
+button{font:inherit; color:inherit; cursor:pointer}
+.btn{border:0; border-radius:14px; padding:14px 18px; font-size:16px; font-weight:700; background:rgba(255,255,255,.1); color:var(--ink)}
+.btn.primary{background:var(--accent); color:var(--accent-ink)}
+.btn:focus-visible,.card:focus-visible,.seg button:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.top{display:flex; align-items:center; gap:10px; padding:calc(14px + env(safe-area-inset-top)) 16px 10px}
+.top h2{margin:0; font-size:18px}
+.iconbtn{width:40px; height:40px; border-radius:12px; border:0; background:rgba(255,255,255,.12); font-size:18px; display:grid; place-items:center; flex:none}
+
+/* ---- title ---- */
+#scr-title{justify-content:space-between; background:linear-gradient(180deg,rgba(14,21,16,.85) 0%,rgba(14,21,16,0) 34%,rgba(14,21,16,0) 55%,rgba(14,21,16,.92) 82%)}
+.logo{padding:calc(36px + env(safe-area-inset-top)) 24px 0; text-align:center}
+.logo .eyebrow{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700}
+.logo h1{margin:6px 0 4px; font-size:44px; line-height:1; letter-spacing:-.02em; font-weight:900; font-style:italic}
+.logo h1 span{color:var(--accent)}
+.logo p{margin:0; color:var(--muted); font-size:14px}
+.title-actions{display:flex; flex-direction:column; gap:10px; padding:0 24px calc(28px + env(safe-area-inset-bottom)); max-width:420px; width:100%; margin:0 auto}
+.title-row{display:flex; gap:10px}
+.title-row .btn{flex:1}
+
+/* ---- garage ---- */
+#scr-garage{justify-content:space-between}
+.garage-panel{background:var(--panel); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border-radius:22px 22px 0 0; padding:16px 18px calc(18px + env(safe-area-inset-bottom)); max-width:520px; width:100%; margin:0 auto}
+.car-head{display:flex; align-items:center; gap:10px}
+.car-head .meta{flex:1; min-width:0; text-align:center}
+.car-tag{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700}
+.car-name{font-size:24px; font-weight:900; font-style:italic; margin:2px 0 0}
+.car-desc{font-size:13.5px; color:var(--muted); margin:8px 0 12px; text-align:center; min-height:38px}
+.stats{display:grid; gap:7px; margin-bottom:14px}
+.stat{display:grid; grid-template-columns:112px 1fr 64px; align-items:center; gap:10px; font-size:13px}
+.stat .k{color:var(--muted)}
+.stat .v{text-align:right; font-variant-numeric:tabular-nums; font-weight:600}
+.bar{height:7px; border-radius:4px; background:rgba(255,255,255,.1); overflow:hidden}
+.bar i{display:block; height:100%; border-radius:4px; background:var(--accent); transition:width .3s}
+.dots{display:flex; justify-content:center; gap:6px; margin:10px 0 0}
+.dots i{width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.25)}
+.dots i.on{background:var(--accent)}
+
+/* ---- tracks ---- */
+#scr-tracks{background:var(--panel-solid)}
+.tracks{flex:1; overflow:auto; padding:4px 16px 12px; display:grid; gap:12px; align-content:start; touch-action:pan-y}
+.card{display:grid; grid-template-columns:96px 1fr; gap:12px; text-align:left; border:2px solid transparent; border-radius:18px;
+  padding:10px; background:rgba(255,255,255,.06); color:var(--ink); width:100%}
+.card.on{border-color:var(--accent); background:rgba(76,195,138,.1)}
+.card canvas{width:96px; height:96px; border-radius:12px; display:block}
+.card .info,.card .kind,.card .nm,.card .ds{display:block}
+.card .kind{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700}
+.card .nm{font-size:18px; font-weight:800; margin:1px 0 3px}
+.card .ds{font-size:12.5px; color:var(--muted); line-height:1.4; margin:0 0 6px}
+.card .tags{display:flex; flex-wrap:wrap; gap:6px}
+.card .tags span{font-size:11.5px; background:rgba(255,255,255,.08); border-radius:999px; padding:2px 8px; color:#D7DED8}
+.opts{padding:12px 16px calc(16px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); display:grid; gap:10px}
+.opt{display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:14px; color:var(--muted)}
+.seg{display:flex; background:rgba(255,255,255,.08); border-radius:12px; padding:3px}
+.seg button{border:0; background:transparent; padding:7px 12px; border-radius:9px; font-size:13.5px; font-weight:700; color:var(--muted)}
+.seg button.on{background:var(--accent); color:var(--accent-ink)}
+
+/* ---- loading ---- */
+#scr-loading{align-items:center; justify-content:center; background:#0E1510; gap:14px}
+.spinner{width:42px; height:42px; border-radius:50%; border:4px solid rgba(255,255,255,.15); border-top-color:var(--accent); animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---- HUD ---- */
+#hud{position:fixed; inset:0; display:none; z-index:5; pointer-events:none}
+#hud.on{display:block}
+.hud-tl{position:absolute; left:12px; top:calc(10px + env(safe-area-inset-top)); display:flex; flex-direction:column; gap:6px}
+.pill{background:rgba(10,14,11,.62); border-radius:12px; padding:6px 11px; font-weight:800; font-variant-numeric:tabular-nums; line-height:1.15}
+.pill small{display:block; font-size:10px; letter-spacing:.14em; color:var(--muted); font-weight:700}
+.pos{font-size:30px; font-style:italic}
+.pos sup{font-size:14px; color:var(--muted)}
+.hud-row{display:flex; gap:6px; pointer-events:auto}
+.hud-row .iconbtn{width:38px; height:38px; background:rgba(10,14,11,.62); color:#fff}
+#minimap{position:absolute; right:12px; top:calc(10px + env(safe-area-inset-top)); width:108px; height:108px; border-radius:16px; background:rgba(10,14,11,.55)}
+#msg{position:absolute; left:0; right:0; top:28%; text-align:center; font-size:56px; font-weight:900; font-style:italic;
+  text-shadow:0 4px 18px rgba(0,0,0,.5); opacity:0; transition:opacity .2s}
+#msg.small{font-size:26px}
+#msg.on{opacity:1}
+.speedo{position:absolute; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom)); text-align:center; text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.touch .speedo{bottom:calc(136px + env(safe-area-inset-bottom))}
+.speedo b{display:block; font-size:44px; line-height:1; font-style:italic; font-variant-numeric:tabular-nums}
+.speedo span{font-size:11px; letter-spacing:.16em; color:#E3E8E4; font-weight:700}
+.speedo .gear{display:inline-block; margin-left:6px; background:rgba(10,14,11,.6); border-radius:7px; padding:1px 7px; color:var(--gold)}
+.ctrl{position:absolute; bottom:calc(16px + env(safe-area-inset-bottom)); display:flex; gap:10px; align-items:flex-end; pointer-events:auto}
+.ctrl.l{left:12px} .ctrl.r{right:12px}
+.ctrl button{border:0; border-radius:18px; background:rgba(255,255,255,.16); color:#fff; font-weight:800; font-size:13px;
+  width:68px; height:68px; display:grid; place-items:center; touch-action:none; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px)}
+.ctrl button.on{background:rgba(76,195,138,.55)}
+.ctrl button[data-k="gas"]{height:104px; background:rgba(76,195,138,.28)}
+.ctrl button[data-k="brake"]{background:rgba(229,83,61,.3)}
+.ctrl .col{display:flex; flex-direction:column; gap:10px}
+.ctrl button[data-k="hb"]{height:44px; font-size:11px}
+.keys-hint{position:absolute; left:12px; bottom:12px; font-size:12px; color:#DDE3DE; background:rgba(10,14,11,.55); border-radius:10px; padding:6px 10px}
+.touch .keys-hint{display:none}
+body:not(.touch) .ctrl{display:none}
+
+/* ---- pause / result ---- */
+#scr-pause,#scr-result{align-items:center; justify-content:center; background:rgba(8,12,9,.66); z-index:20; padding:20px}
+.modal{background:var(--panel-solid); border-radius:22px; padding:22px; width:100%; max-width:340px; display:grid; gap:10px; text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal h2{margin:0 0 4px; font-size:22px; font-style:italic}
+.place{font-size:64px; font-weight:900; font-style:italic; line-height:1; margin:4px 0}
+.place.win{color:var(--gold)}
+.res-rows{display:grid; gap:6px; margin:6px 0 8px; text-align:left}
+.res-rows div{display:flex; justify-content:space-between; font-size:14px; border-bottom:1px solid var(--line); padding-bottom:6px}
+.res-rows span{color:var(--muted)}
+.res-rows b{font-variant-numeric:tabular-nums}
+.record{color:var(--gold); font-weight:800; font-size:14px}
+.toast{position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:rgba(10,14,11,.9); padding:9px 16px; border-radius:10px; font-size:13px;
+  opacity:0; transition:opacity .25s; z-index:30; pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion: reduce){ .bar i,#msg{transition:none} .spinner{animation-duration:2s} }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<section class="scr on" id="scr-title">
+  <div class="logo">
+    <div class="eyebrow">Yardam · офлайн-игра</div>
+    <h1>Ýaryş <span>3D</span></h1>
+    <p>Гонки по Туркменистану: пустыня, горы, лес и берег Каспия</p>
+  </div>
+  <div class="title-actions">
+    <button class="btn primary" id="b-play">Играть</button>
+    <div class="title-row">
+      <button class="btn" id="b-garage">Гараж</button>
+      <button class="btn" id="b-sound">Звук: вкл</button>
+    </div>
+    <button class="btn" id="b-exit" hidden>← Выйти в Yardam</button>
+  </div>
+</section>
+
+<section class="scr" id="scr-garage">
+  <div class="top"><button class="iconbtn" id="g-back" aria-label="Назад">←</button><h2>Гараж</h2></div>
+  <div class="garage-panel">
+    <div class="car-head">
+      <button class="iconbtn" id="g-prev" aria-label="Предыдущая машина">‹</button>
+      <div class="meta"><div class="car-tag" id="g-tag"></div><div class="car-name" id="g-name"></div></div>
+      <button class="iconbtn" id="g-next" aria-label="Следующая машина">›</button>
+    </div>
+    <div class="dots" id="g-dots"></div>
+    <p class="car-desc" id="g-desc"></p>
+    <div class="stats" id="g-stats"></div>
+    <button class="btn primary" id="g-pick" style="width:100%">Выбрать и к трассам →</button>
+  </div>
+</section>
+
+<section class="scr" id="scr-tracks">
+  <div class="top"><button class="iconbtn" id="t-back" aria-label="Назад">←</button><h2>Где гоняем?</h2></div>
+  <div class="tracks" id="t-list"></div>
+  <div class="opts">
+    <div class="opt"><span>Круги</span><div class="seg" id="o-laps"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+    <div class="opt"><span>Соперник</span><div class="seg" id="o-diff"><button data-v="0">Лёгкий</button><button data-v="1">Средний</button><button data-v="2">Сложный</button></div></div>
+    <button class="btn primary" id="t-start">Старт</button>
+  </div>
+</section>
+
+<section class="scr" id="scr-loading"><div class="spinner"></div><div id="load-text">Строим трассу…</div></section>
+
+<div id="hud">
+  <div class="hud-tl">
+    <div class="pill pos" id="h-pos">1<sup>/2</sup></div>
+    <div class="pill"><small>КРУГ</small><span id="h-lap">1/2</span></div>
+    <div class="pill"><small>ВРЕМЯ</small><span id="h-time">0:00.00</span></div>
+    <div class="hud-row">
+      <button class="iconbtn" id="h-pause" aria-label="Пауза">❚❚</button>
+      <button class="iconbtn" id="h-cam" aria-label="Сменить камеру">◉</button>
+      <button class="iconbtn" id="h-reset" aria-label="Вернуться на трассу">↺</button>
+    </div>
+  </div>
+  <canvas id="minimap" width="216" height="216"></canvas>
+  <div id="msg"></div>
+  <div class="speedo"><b id="h-speed">0</b><span>КМ/Ч<i class="gear" id="h-gear">N</i></span></div>
+  <div class="ctrl l"><button data-k="left" aria-label="Руль влево">◀</button><button data-k="right" aria-label="Руль вправо">▶</button></div>
+  <div class="ctrl r">
+    <div class="col"><button data-k="hb">РУЧНИК</button><button data-k="brake">ТОРМОЗ</button></div>
+    <button data-k="gas">ГАЗ</button>
+  </div>
+  <div class="keys-hint">↑ газ · ↓ тормоз/назад · ← → руль · Пробел ручник · C камера · R на трассу · Esc пауза</div>
+</div>
+
+<section class="scr" id="scr-pause">
+  <div class="modal">
+    <h2>Пауза</h2>
+    <button class="btn primary" id="p-resume">Продолжить</button>
+    <button class="btn" id="p-restart">Заново</button>
+    <button class="btn" id="p-sound">Звук: вкл</button>
+    <button class="btn" id="p-menu">В меню</button>
+  </div>
+</section>
+
+<section class="scr" id="scr-result">
+  <div class="modal">
+    <h2 id="r-title">Финиш!</h2>
+    <div class="place" id="r-place">1</div>
+    <div class="res-rows">
+      <div><span>Трасса</span><b id="r-track"></b></div>
+      <div><span>Время</span><b id="r-time"></b></div>
+      <div><span>Лучший круг</span><b id="r-best"></b></div>
+      <div><span>Рекорд трассы</span><b id="r-rec"></b></div>
+    </div>
+    <div class="record" id="r-new" hidden>Новый рекорд круга!</div>
+    <button class="btn primary" id="r-again">Ещё раз</button>
+    <div class="title-row"><button class="btn" id="r-tracks" style="flex:1">Трассы</button><button class="btn" id="r-garage" style="flex:1">Гараж</button></div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

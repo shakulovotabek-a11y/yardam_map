@@ -1,0 +1,4 @@
+interface:
+  display_name: "Board Game AI Trainer"
+  short_description: "Execute M0-M4 board game AI training roadmaps, algorithm recipes, statistically powered evaluations, and plateau diagnostics"
+  default_prompt: "Use $boardgame-ai-trainer to design a gated M0-M4 training roadmap, choose exact training recipes, and set up statistically valid evaluation for my board game AI."

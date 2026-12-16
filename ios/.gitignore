@@ -1,0 +1,7 @@
+Yardam.xcodeproj/
+Yardam/Info.plist
+Yardam/Resources/Data/
+Yardam/Resources/GamePackages/
+build/
+DerivedData/
+*.p8
