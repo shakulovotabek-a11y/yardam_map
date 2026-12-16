@@ -95,6 +95,27 @@
         "size": 22304,
         "sha256": "85ed93588cb956f510f8d9e8da9a6997ddac2786f5968d95c4cd63c36a1ac2c9"
       }
+    },
+    {
+      "id": "kerwen",
+      "title": "Kerwen",
+      "genre": "Приключение",
+      "description": "Караван Шёлкового пути: покупайте шёлк, ковры и пряности, ведите верблюдов через Каракумы между Мервом, Нисой и Гурганджем и обгоните купца-соперника.",
+      "tags": [
+        "10 древних городов",
+        "соперник-бот",
+        "офлайн"
+      ],
+      "status": "available",
+      "version": "1.0.0",
+      "entry": "index.html",
+      "orientation": "any",
+      "minAppVersion": "1.0.0",
+      "package": {
+        "url": "/games/packages/kerwen-1.0.0.zip",
+        "size": 31131,
+        "sha256": "5502f121d047dea4d8b63c254278e8c32bb25cff362dfd4f1398d79c61e366b9"
+      }
     }
   ]
 }

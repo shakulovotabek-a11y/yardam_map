@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2A1A10">
+<title>Kerwen</title>
+<style>
+:root{
+  --bg:#2A1A10; --ink:#F5EEDF; --muted:#C8B79A; --panel:#F3E7CB; --panel-ink:#3A2616; --panel-muted:#7A6248; --line:rgba(58,38,22,.16);
+  --accent:#C2412D; --accent-ink:#FFF6E8; --gold:#E3B93E; --green:#3E7D3A; --red:#B23A26;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; user-select:none; -webkit-user-select:none; overscroll-behavior:none}
+button{font:inherit; color:inherit; cursor:pointer}
+.btn{border:0; border-radius:14px; padding:13px 16px; font-size:16px; font-weight:700; background:rgba(255,236,200,.12); color:var(--ink)}
+.btn.primary{background:var(--accent); color:var(--accent-ink)}
+.btn:disabled{opacity:.45; cursor:default}
+.btn:focus-visible,.seg button:focus-visible,.iconbtn:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.iconbtn{width:42px; height:42px; border-radius:12px; border:0; background:rgba(255,236,200,.12); font-size:19px; display:grid; place-items:center; flex:none}
+.scr{position:fixed; inset:0; display:none; flex-direction:column; z-index:10}
+.scr.on{display:flex}
+
+/* ---- меню ---- */
+#scr-title{overflow-y:auto; background:radial-gradient(120% 60% at 50% 0%, rgba(227,185,62,.28), transparent 60%), radial-gradient(90% 60% at 50% 100%, rgba(194,65,45,.25), transparent 70%), var(--bg)}
+.title-wrap{margin:auto; width:100%; max-width:440px; padding:calc(26px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+.logo{text-align:center; margin-bottom:18px}
+.logo .camel{font-size:64px; line-height:1}
+.logo .eyebrow{font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-top:6px}
+.logo h1{margin:6px 0 4px; font-size:46px; line-height:1; font-weight:900}
+.logo p{margin:0; color:var(--muted); font-size:14px}
+.field{margin:14px 0}
+.field label{display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 6px 2px; font-weight:700}
+.seg{display:flex; background:rgba(255,236,200,.08); border-radius:14px; padding:4px; gap:4px}
+.seg button{flex:1; border:0; background:transparent; padding:11px 4px; border-radius:11px; font-size:14px; font-weight:700; color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink); color:#2A1A10}
+.hint{font-size:13px; color:var(--muted); margin:7px 2px 0; min-height:18px}
+.actions{display:flex; flex-direction:column; gap:10px; margin-top:20px}
+.row{display:flex; gap:10px}
+.row .btn{flex:1}
+.stats{text-align:center; color:var(--muted); font-size:13px; margin-top:14px; line-height:1.5}
+
+/* ---- текстовые экраны ---- */
+#scr-rules,#scr-chron{background:var(--bg)}
+.top{display:flex; align-items:center; gap:10px; padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+.top h2{margin:0; font-size:18px}
+.rules{overflow-y:auto; padding:4px 20px calc(24px + env(safe-area-inset-bottom)); max-width:640px; margin:0 auto; line-height:1.5; font-size:15px; color:#EDE1CA}
+.rules h3{color:var(--gold); font-size:16px; margin:18px 0 6px}
+.rules ul{padding-left:20px; margin:6px 0}
+.chron-item{background:rgba(255,236,200,.07); border-radius:14px; padding:12px 14px; margin:10px 0}
+.chron-item h4{margin:0 0 4px; font-size:16px}
+.chron-item p{margin:0; color:var(--muted); font-size:14px}
+.chron-item.locked{opacity:.5}
+
+/* ---- игра ---- */
+#game{background:var(--bg)}
+@media (orientation:landscape) and (max-height:560px){
+  #game.on{display:grid; grid-template-columns:1fr minmax(300px,38%); grid-template-rows:auto 1fr}
+  #game .hud{grid-column:1 / -1; padding-left:calc(10px + env(safe-area-inset-left)); padding-right:calc(10px + env(safe-area-inset-right))}
+  #map-wrap{grid-column:1; grid-row:2; margin-left:env(safe-area-inset-left)}
+  #panel{grid-column:2; grid-row:2; border-radius:20px 0 0 0; overflow-y:auto; padding-right:calc(14px + env(safe-area-inset-right))}
+  #panel .row{flex-wrap:wrap}
+}
+.hud{display:flex; align-items:center; gap:8px; padding:calc(8px + env(safe-area-inset-top)) 10px 6px}
+.hud .stat{flex:none; padding:4px 10px; border-radius:12px; background:rgba(255,236,200,.08); text-align:center}
+.hud .stat b{display:block; font-size:16px; font-variant-numeric:tabular-nums}
+.hud .stat span{font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.race{flex:1; min-width:0; display:flex; flex-direction:column; gap:4px}
+.bar{position:relative; height:16px; border-radius:8px; background:rgba(255,236,200,.1); overflow:hidden}
+.bar i{position:absolute; left:0; top:0; bottom:0; border-radius:8px; transition:width .4s}
+.bar span{position:relative; font-size:10px; font-weight:800; padding-left:7px; line-height:16px; white-space:nowrap; text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#bar-me i{background:linear-gradient(90deg,#3E7D3A,#7CC26A)}
+#bar-bot i{background:linear-gradient(90deg,#8E2A1C,#D2613F)}
+#map-wrap{position:relative; flex:1; min-height:0}
+#cv{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none}
+.mapbtn{position:absolute; z-index:2; right:10px; top:10px; width:40px; height:40px; border-radius:12px; border:0; background:rgba(243,231,203,.92); color:#3A2616; font-size:20px; font-weight:800; box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.ticker{position:absolute; left:10px; right:10px; bottom:8px; font-size:12px; color:#3A2616; background:rgba(243,231,203,.92); border-radius:10px; padding:6px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none}
+.panel{background:var(--panel); color:var(--panel-ink); border-radius:20px 20px 0 0; padding:12px 14px calc(12px + env(safe-area-inset-bottom)); box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+.panel h3{margin:0; font-size:20px}
+.panel .sub{color:var(--panel-muted); font-size:13px; margin:2px 0 10px}
+.panel .btn{background:rgba(58,38,22,.09); color:var(--panel-ink); padding:12px 10px; font-size:15px}
+.panel .btn.primary{background:var(--accent); color:var(--accent-ink)}
+.panel .row{gap:8px}
+.chips{display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px}
+.chip{font-size:12px; font-weight:700; padding:5px 9px; border-radius:999px; background:rgba(58,38,22,.08)}
+.chip.warn{background:rgba(178,58,38,.15); color:var(--red)}
+.chip.ok{background:rgba(62,125,58,.15); color:var(--green)}
+.prog{height:8px; border-radius:4px; background:rgba(58,38,22,.12); overflow:hidden; margin:8px 0 10px}
+.prog i{display:block; height:100%; background:var(--accent); transition:width .5s}
+
+/* ---- листы рынка и каравана ---- */
+.sheet{position:fixed; inset:0; z-index:25; display:none; flex-direction:column; justify-content:flex-end; background:rgba(10,6,3,.5)}
+.sheet.on{display:flex}
+.sheet .panel{max-height:88%; display:flex; flex-direction:column; border-radius:22px 22px 0 0}
+.sheet-head{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+.sheet-head h3{flex:1}
+.sheet-head .iconbtn{background:rgba(58,38,22,.1); color:var(--panel-ink)}
+.sheet-body{overflow-y:auto; margin:0 -4px; padding:0 4px}
+.good{display:grid; grid-template-columns:1fr auto; grid-template-areas:"nm pr" "hint qty"; gap:2px 10px; align-items:center; padding:8px 0; border-top:1px solid var(--line)}
+.good .nm{grid-area:nm; font-weight:800; font-size:15px; min-width:0}
+.good .pr{grid-area:pr; white-space:nowrap}
+.good .hint{grid-area:hint; font-size:11px; font-weight:600; color:var(--panel-muted); line-height:1.3; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.good .qty{grid-area:qty; justify-self:end}
+.tag{font-size:10px; font-weight:800; padding:2px 6px; border-radius:6px; margin-left:4px; vertical-align:2px}
+.tag.cheap{background:rgba(62,125,58,.18); color:var(--green)}
+.tag.dear{background:rgba(178,58,38,.16); color:var(--red)}
+.pr{font-size:12px; color:var(--panel-muted); text-align:right; line-height:1.35; font-variant-numeric:tabular-nums}
+.pr b{color:var(--panel-ink); font-size:14px}
+.qty{display:flex; align-items:center; gap:6px}
+.qty button{width:38px; height:38px; border-radius:11px; border:0; background:rgba(58,38,22,.1); color:var(--panel-ink); font-size:20px; font-weight:800}
+.qty button.wide{width:auto; padding:0 9px; font-size:12px}
+.qty button:disabled{opacity:.35}
+.qty .n{min-width:26px; text-align:center; font-weight:800; font-variant-numeric:tabular-nums}
+.sheet-foot{display:flex; gap:8px; justify-content:space-between; font-size:13px; color:var(--panel-muted); padding-top:8px; border-top:1px solid var(--line)}
+.sheet-foot b{color:var(--panel-ink)}
+.cv-row{display:flex; align-items:center; gap:10px; padding:12px 0; border-top:1px solid var(--line)}
+.cv-row .nm{flex:1; font-weight:800}
+.cv-row .nm small{display:block; font-weight:600; font-size:12px; color:var(--panel-muted)}
+
+/* ---- модальные окна ---- */
+.modal{position:fixed; inset:0; z-index:30; display:none; align-items:center; justify-content:center; background:rgba(10,6,3,.62); padding:20px}
+.modal.on{display:flex}
+.card{width:100%; max-width:380px; max-height:100%; overflow-y:auto; background:var(--panel); color:var(--panel-ink); border-radius:22px; padding:22px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.card h2{margin:0 0 8px; font-size:24px}
+.card p{margin:0 0 16px; color:#5C4630; line-height:1.45}
+.card .btn{background:rgba(58,38,22,.1); color:var(--panel-ink)}
+.card .btn.primary{background:var(--accent); color:var(--accent-ink)}
+.card .actions{margin-top:0}
+.big{font-size:46px; line-height:1; margin-bottom:6px}
+
+#toast{position:fixed; left:50%; top:calc(64px + env(safe-area-inset-top)); transform:translate(-50%,-10px); background:rgba(30,18,10,.94); color:var(--ink); padding:10px 16px; border-radius:14px; font-size:14px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:40; max-width:calc(100% - 32px); text-align:center}
+#toast.on{opacity:1; transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<section class="scr on" id="scr-title" aria-label="Меню">
+  <div class="title-wrap">
+    <div class="logo">
+      <div class="camel" aria-hidden="true">🐪</div>
+      <div class="eyebrow">Yardam · Oýunlar</div>
+      <h1>Kerwen</h1>
+      <p>Караван Шёлкового пути: торгуйте между древними городами Туркменистана</p>
+    </div>
+    <div class="field">
+      <label id="lbl-rival">Купец-соперник</label>
+      <div class="seg" role="group" aria-labelledby="lbl-rival" id="o-rival">
+        <button data-v="none">Нет</button><button data-v="easy">Лёгкий</button><button data-v="medium">Средний</button><button data-v="hard">Сильный</button>
+      </div>
+      <div class="hint" id="rival-hint"></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="b-resume" hidden>Продолжить путь</button>
+      <button class="btn primary" id="b-new">В путь</button>
+      <div class="row">
+        <button class="btn" id="b-rules">Как играть</button>
+        <button class="btn" id="b-chron">Летопись</button>
+      </div>
+      <button class="btn" id="b-sound">Звук: вкл</button>
+      <button class="btn" id="b-exit" hidden>← Выйти в Yardam</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<section class="scr" id="scr-rules" aria-label="Как играть">
+  <div class="top"><button class="iconbtn" id="r-back" aria-label="Назад">←</button><h2>Как играть</h2></div>
+  <div class="rules">
+    <h3>Цель</h3>
+    <ul>
+      <li>Соберите капитал в <b>10 000 тилла</b> за 150 дней. В капитал входят деньги, верблюды, припасы и товар.</li>
+      <li>С соперником побеждает тот, кто первым соберёт капитал (или у кого он больше на 150-й день).</li>
+    </ul>
+    <h3>Торговля</h3>
+    <ul>
+      <li>Каждый город что-то производит — там это <span style="color:#7CC26A">дёшево</span>, и что-то ценит — там это <span style="color:#E0805F">дорого</span>.</li>
+      <li>Цены живые: скупаете много — товар дорожает, продаёте много — дешевеет. Через несколько дней рынок успокаивается. Соперник тоже двигает цены.</li>
+      <li>Цены других городов вы знаете только с последнего визита — они показаны под каждым товаром.</li>
+    </ul>
+    <h3>Караван</h3>
+    <ul>
+      <li>Верблюд везёт 8 единиц товара. Охрана помогает против разбойников, но каждому платят 2 тилла в день.</li>
+      <li>Припасы (вода и еда) тратятся каждый день, в пустыне — в полтора раза быстрее. Без припасов падают верблюды.</li>
+    </ul>
+    <h3>Путь</h3>
+    <ul>
+      <li>Нажмите на соседний город на карте, чтобы увидеть дорогу: сколько дней, какая местность и сколько нужно припасов.</li>
+      <li>В пути бывают бури, разбойники, оазисы, встречные купцы — выбирайте, как поступить.</li>
+      <li>В каждом новом городе открывается запись в летописи — немного настоящей истории.</li>
+      <li>Карту можно двигать пальцем и увеличивать щипком, кнопка ⤢ показывает её целиком.</li>
+    </ul>
+    <p style="font-size:12px;opacity:.7;margin-top:18px">Контуры карты: geoBoundaries (gbOpen), CC BY 4.0.</p>
+  </div>
+</section>
+
+<section class="scr" id="scr-chron" aria-label="Летопись">
+  <div class="top"><button class="iconbtn" id="c-back" aria-label="Назад">←</button><h2>Летопись</h2></div>
+  <div class="rules" id="chron"></div>
+</section>
+
+<section class="scr" id="game" aria-label="Игра">
+  <div class="hud">
+    <button class="iconbtn" id="g-menu" aria-label="Меню">☰</button>
+    <div class="stat"><b id="h-day">1</b><span>день</span></div>
+    <div class="stat"><b id="h-gold">500</b><span>тилла</span></div>
+    <div class="race">
+      <div class="bar" id="bar-me"><i></i><span id="bm-t"></span></div>
+      <div class="bar" id="bar-bot"><i></i><span id="bb-t"></span></div>
+    </div>
+  </div>
+  <div id="map-wrap"><button class="mapbtn" id="b-zoom" aria-label="Вся карта">⤢</button><canvas id="cv" aria-label="Карта Шёлкового пути"></canvas><div class="ticker" id="ticker" hidden></div></div>
+  <div class="panel" id="panel"></div>
+</section>
+
+<div class="sheet" id="sh-market" role="dialog" aria-modal="true" aria-labelledby="mk-t">
+  <div class="panel">
+    <div class="sheet-head"><h3 id="mk-t">Рынок</h3><button class="iconbtn" id="mk-close" aria-label="Закрыть">✕</button></div>
+    <div class="sheet-body" id="mk-body"></div>
+    <div class="sheet-foot"><span>Груз: <b id="mk-cargo"></b></span><span>Тилла: <b id="mk-gold"></b></span></div>
+  </div>
+</div>
+
+<div class="sheet" id="sh-caravan" role="dialog" aria-modal="true" aria-labelledby="cs-t">
+  <div class="panel">
+    <div class="sheet-head"><h3 id="cs-t">Караван-сарай</h3><button class="iconbtn" id="cs-close" aria-label="Закрыть">✕</button></div>
+    <div class="sheet-body" id="cs-body"></div>
+    <div class="sheet-foot"><span id="cs-info"></span><span>Тилла: <b id="cs-gold"></b></span></div>
+  </div>
+</div>
+
+<div class="modal" id="m-event" role="dialog" aria-modal="true" aria-labelledby="me-t">
+  <div class="card">
+    <div class="big" id="me-icon">🏜</div>
+    <h2 id="me-t"></h2>
+    <p id="me-p"></p>
+    <div class="actions" id="me-opts"></div>
+  </div>
+</div>
+
+<div class="modal" id="m-menu" role="dialog" aria-modal="true" aria-labelledby="mm-t">
+  <div class="card">
+    <h2 id="mm-t">Привал</h2>
+    <p>Путь сохранён — можно вернуться позже.</p>
+    <div class="actions">
+      <button class="btn primary" id="mm-resume">Продолжить</button>
+      <button class="btn" id="mm-chron">Летопись</button>
+      <button class="btn" id="mm-menu">В главное меню</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="m-end" role="dialog" aria-modal="true" aria-labelledby="mx-t">
+  <div class="card">
+    <div class="big" id="mx-icon">🏆</div>
+    <h2 id="mx-t"></h2>
+    <p id="mx-p"></p>
+    <div class="actions">
+      <button class="btn primary" id="mx-again">Новый караван</button>
+      <button class="btn" id="mx-menu">В меню</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="mapdata.js"></script>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
