@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1A0B0C">
+<title>Halyçy</title>
+<style>
+:root{
+  --bg:#1A0B0C; --ink:#F5EEDF; --muted:#BFAE93; --panel:rgba(36,16,16,.95); --line:rgba(255,236,200,.14);
+  --accent:#E8C24A; --accent-ink:#2A1408; --red:#C2412D; --teal:#2F8F8A;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; user-select:none; -webkit-user-select:none; overscroll-behavior:none}
+button{font:inherit; color:inherit; cursor:pointer}
+.btn{border:0; border-radius:14px; padding:14px 18px; font-size:16px; font-weight:700; background:rgba(255,236,200,.1); color:var(--ink)}
+.btn.primary{background:var(--accent); color:var(--accent-ink)}
+.btn:focus-visible,.seg button:focus-visible,.iconbtn:focus-visible,.pad button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.iconbtn{width:42px; height:42px; border-radius:12px; border:0; background:rgba(255,236,200,.1); font-size:19px; display:grid; place-items:center; flex:none}
+.scr{position:fixed; inset:0; display:none; flex-direction:column; z-index:10}
+.scr.on{display:flex}
+
+/* ---- меню ---- */
+#scr-title{overflow-y:auto; background:
+  radial-gradient(120% 60% at 50% 0%, rgba(194,65,45,.42), transparent 60%),
+  radial-gradient(90% 50% at 50% 100%, rgba(47,143,138,.16), transparent 70%), var(--bg)}
+.title-wrap{margin:auto; width:100%; max-width:440px; padding:calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+.logo{text-align:center; margin-bottom:20px}
+.logo svg{width:96px; height:96px; margin:0 auto 10px; display:block}
+.logo .eyebrow{font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--accent); font-weight:700}
+.logo h1{margin:6px 0 4px; font-size:46px; line-height:1; font-weight:900; letter-spacing:-.01em}
+.logo p{margin:0; color:var(--muted); font-size:14px}
+.field{margin:14px 0}
+.field label{display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 6px 2px; font-weight:700}
+.seg{display:flex; background:rgba(255,236,200,.08); border-radius:14px; padding:4px; gap:4px}
+.seg button{flex:1; border:0; background:transparent; padding:11px 6px; border-radius:11px; font-size:15px; font-weight:700; color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink); color:#2A1408}
+.seg-hint{font-size:13px; color:var(--muted); margin:7px 2px 0; min-height:18px}
+.actions{display:flex; flex-direction:column; gap:10px; margin-top:22px}
+.row{display:flex; gap:10px}
+.row .btn{flex:1}
+.stats{text-align:center; color:var(--muted); font-size:13px; margin-top:14px; min-height:18px; line-height:1.5}
+
+/* ---- правила ---- */
+#scr-rules{background:var(--bg)}
+.top{display:flex; align-items:center; gap:10px; padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+.top h2{margin:0; font-size:18px}
+.rules{overflow-y:auto; padding:4px 20px calc(24px + env(safe-area-inset-bottom)); max-width:640px; margin:0 auto; line-height:1.5; font-size:15px; color:#E9DFCB}
+.rules h3{color:var(--accent); font-size:16px; margin:18px 0 6px}
+.rules ul{padding-left:20px; margin:6px 0}
+
+/* ---- игра ---- */
+#game{background:var(--bg)}
+.hud{display:flex; align-items:center; gap:8px; padding:calc(8px + env(safe-area-inset-top)) 10px 4px}
+.hud .stat{flex:1; min-width:0; text-align:center; padding:4px 2px; border-radius:12px; background:rgba(255,236,200,.06)}
+.hud .stat b{display:block; font-size:17px; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.hud .stat span{font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+#board-wrap{position:relative; flex:1; min-height:0}
+#cv{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none}
+.pad{display:flex; gap:8px; padding:6px 10px calc(10px + env(safe-area-inset-bottom)); max-width:560px; width:100%; margin:0 auto}
+.pad button{flex:1; height:58px; border:0; border-radius:16px; background:rgba(255,236,200,.1); font-size:24px; font-weight:800; display:grid; place-items:center; touch-action:none}
+.pad button.on{background:rgba(255,236,200,.24)}
+.pad #k-drop{background:var(--accent); color:var(--accent-ink)}
+.pad #k-hold{font-size:21px}
+.pad .grp{display:contents}
+#k-hold{order:1} #k-ccw{order:2} #k-left{order:3} #k-drop{order:4} #k-right{order:5} #k-cw{order:6}
+@media (max-height:620px){ .pad button{height:48px} }
+/* альбомная ориентация: кнопки по бокам, под большие пальцы */
+@media (orientation:landscape) and (max-height:560px){
+  #game.on{display:grid; grid-template-columns:minmax(150px,1fr) minmax(0,2.3fr) minmax(150px,1fr); grid-template-rows:auto minmax(0,1fr)}
+  .hud{grid-column:1/-1; padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 2px calc(10px + env(safe-area-inset-left))}
+  .hud .stat{display:flex; align-items:baseline; justify-content:center; gap:6px; padding:5px 2px}
+  .hud .stat b{font-size:16px}
+  .hud .iconbtn{width:38px; height:34px}
+  #board-wrap{grid-column:2; grid-row:2}
+  .pad{display:contents}
+  .pad button{order:0}
+  .pad .grp{display:grid; grid-template-columns:1fr 1fr; gap:10px; align-content:end; grid-row:2; padding:8px 10px calc(12px + env(safe-area-inset-bottom))}
+  #pad-l{grid-column:1; padding-left:calc(12px + env(safe-area-inset-left))}
+  #pad-r{grid-column:3; padding-right:calc(12px + env(safe-area-inset-right))}
+  .pad button{height:64px}
+  #k-hold{grid-column:1/-1; height:46px}
+  #k-drop{grid-column:1/-1}
+}
+
+/* ---- модальные окна ---- */
+.modal{position:fixed; inset:0; z-index:30; display:none; align-items:center; justify-content:center; background:rgba(10,4,4,.62); padding:20px}
+.modal.on{display:flex}
+.card{width:100%; max-width:360px; max-height:100%; overflow-y:auto; background:var(--panel); border:1px solid var(--line); border-radius:22px; padding:22px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.card h2{margin:0 0 6px; font-size:26px}
+.card p{margin:0 0 14px; color:var(--muted)}
+.card .actions{margin-top:0}
+.big{font-size:44px; line-height:1; margin-bottom:6px}
+#mr-carpet{display:block; margin:0 auto 14px; max-width:100%; border-radius:6px}
+
+#toast{position:fixed; left:50%; top:calc(64px + env(safe-area-inset-top)); transform:translate(-50%,-10px); background:rgba(20,8,8,.92); border:1px solid var(--line); color:var(--ink); padding:10px 16px; border-radius:14px; font-size:15px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:40; max-width:calc(100% - 32px); text-align:center}
+#toast.on{opacity:1; transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<!-- меню -->
+<section class="scr on" id="scr-title" aria-label="Меню">
+  <div class="title-wrap">
+    <div class="logo">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="6" y="6" width="88" height="88" rx="6" fill="#7E1D1F" stroke="#E8C24A" stroke-width="3"/>
+        <rect x="16" y="16" width="68" height="68" fill="#3B0F12"/>
+        <rect x="22" y="58" width="14" height="14" fill="#2F8F8A"/><rect x="36" y="58" width="14" height="14" fill="#2F8F8A"/>
+        <rect x="50" y="58" width="14" height="14" fill="#D98E2B"/><rect x="64" y="58" width="14" height="14" fill="#D98E2B"/>
+        <rect x="64" y="44" width="14" height="14" fill="#D98E2B"/><rect x="36" y="44" width="14" height="14" fill="#E8C24A"/>
+        <rect x="36" y="22" width="14" height="14" fill="#8E3A7A"/><rect x="50" y="22" width="14" height="14" fill="#8E3A7A"/>
+        <polygon points="57,29 60,32 57,35 54,32" fill="#F5EEDF"/><polygon points="43,29 46,32 43,35 40,32" fill="#F5EEDF"/>
+        <polygon points="29,65 32,68 29,71 26,68" fill="#F5EEDF"/><polygon points="71,51 74,54 71,57 68,54" fill="#F5EEDF"/>
+      </svg>
+      <div class="eyebrow">Yardam · Oýunlar</div>
+      <h1>Halyçy</h1>
+      <p>Собирайте ряды из падающих узоров — из них соткётся ваш ковёр</p>
+    </div>
+
+    <div class="field">
+      <label id="lbl-mode">Режим</label>
+      <div class="seg" role="group" aria-labelledby="lbl-mode" id="o-mode">
+        <button data-v="marathon">Марафон</button><button data-v="duel">Дуэль с ботом</button>
+      </div>
+      <div class="seg-hint" id="mode-hint"></div>
+    </div>
+    <div class="field" id="f-speed">
+      <label id="lbl-speed">Стартовая скорость</label>
+      <div class="seg" role="group" aria-labelledby="lbl-speed" id="o-speed">
+        <button data-v="1">Спокойно</button><button data-v="5">Быстро</button><button data-v="10">Мастер</button>
+      </div>
+    </div>
+    <div class="field" id="f-level">
+      <label id="lbl-level">Сложность бота</label>
+      <div class="seg" role="group" aria-labelledby="lbl-level" id="o-level">
+        <button data-v="easy">Лёгкий</button><button data-v="medium">Средний</button><button data-v="hard">Сильный</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="b-resume" hidden>Продолжить</button>
+      <button class="btn primary" id="b-new">Начать</button>
+      <div class="row">
+        <button class="btn" id="b-rules">Как играть</button>
+        <button class="btn" id="b-sound">Звук: вкл</button>
+      </div>
+      <button class="btn" id="b-exit" hidden>← Выйти в Yardam</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<!-- правила -->
+<section class="scr" id="scr-rules" aria-label="Как играть">
+  <div class="top"><button class="iconbtn" id="r-back" aria-label="Назад">←</button><h2>Как играть</h2></div>
+  <div class="rules">
+    <h3>Цель</h3>
+    <ul>
+      <li>Сверху падают узоры из четырёх клеток. Двигайте и поворачивайте их, чтобы заполнить ряд целиком — заполненный ряд исчезает и вплетается в ваш ковёр (слева от поля).</li>
+      <li>Чем больше рядов за раз, тем больше очков: 1 ряд — 100, 2 — 300, 3 — 500, 4 — 800 (умножается на уровень). Ряды подряд дают серию с бонусом.</li>
+      <li>Каждые 10 рядов — новый уровень, узоры падают быстрее. Игра заканчивается, когда узоры дойдут до верха.</li>
+    </ul>
+    <h3>Дуэль с ботом</h3>
+    <ul>
+      <li>У вас и у бота одинаковая очередь узоров. Сбросив 2 ряда сразу, вы отправляете боту 1 мусорную строку, 3 ряда — 2 строки, 4 ряда — 4 строки. Серии добавляют ещё.</li>
+      <li>Красная полоска у края поля — мусор, который летит к вам. Успейте собрать ряд, и он погасится.</li>
+      <li>Каждые 40 секунд скорость растёт. Проигрывает тот, чьё поле переполнится первым.</li>
+    </ul>
+    <h3>Управление</h3>
+    <ul>
+      <li>Кнопки снизу: ⇄ — отложить узор, ⟲ ⟳ — поворот, ← → — сдвиг (можно держать), ⤓ — уронить сразу.</li>
+      <li>Жесты на поле: тап — повернуть, ведите пальцем влево-вправо — сдвиг, вниз — ускорить, резкий взмах вниз — уронить. Тап по окошку «Запас» — отложить.</li>
+      <li>Клавиатура: стрелки, пробел — уронить, Z/X или ↑ — поворот, C — отложить, Esc — пауза.</li>
+      <li>Марафон сохраняется сам — его можно продолжить позже, даже без интернета.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- игра -->
+<section class="scr" id="game" aria-label="Игра">
+  <div class="hud">
+    <button class="iconbtn" id="g-menu" aria-label="Пауза">❚❚</button>
+    <div class="stat"><b id="h-score">0</b><span>очки</span></div>
+    <div class="stat"><b id="h-lines">0</b><span>ряды</span></div>
+    <div class="stat"><b id="h-level">1</b><span>уровень</span></div>
+  </div>
+  <div id="board-wrap"><canvas id="cv" aria-label="Игровое поле"></canvas></div>
+  <div class="pad" id="pad">
+    <div class="grp" id="pad-l">
+      <button id="k-hold" aria-label="Отложить узор">⇄</button>
+      <button id="k-left" aria-label="Влево">←</button>
+      <button id="k-right" aria-label="Вправо">→</button>
+    </div>
+    <div class="grp" id="pad-r">
+      <button id="k-ccw" aria-label="Повернуть против часовой">⟲</button>
+      <button id="k-cw" aria-label="Повернуть по часовой">⟳</button>
+      <button id="k-drop" aria-label="Уронить">⤓</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="m-pause" role="dialog" aria-modal="true" aria-labelledby="mp-t">
+  <div class="card">
+    <h2 id="mp-t">Пауза</h2>
+    <p id="mp-p">Игра сохранена</p>
+    <div class="actions">
+      <button class="btn primary" id="mp-resume">Продолжить</button>
+      <button class="btn" id="mp-new">Начать заново</button>
+      <button class="btn" id="mp-menu">В меню</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="m-result" role="dialog" aria-modal="true" aria-labelledby="mr-t">
+  <div class="card">
+    <div class="big" id="mr-icon">🏆</div>
+    <h2 id="mr-t">Ковёр соткан</h2>
+    <p id="mr-p"></p>
+    <canvas id="mr-carpet" width="10" height="10" aria-label="Ваш ковёр"></canvas>
+    <div class="actions">
+      <button class="btn primary" id="mr-again">Ещё раз</button>
+      <button class="btn" id="mr-menu">В меню</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
